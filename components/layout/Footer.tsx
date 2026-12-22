@@ -51,6 +51,7 @@ const socials = [
 
 const productLinks = [
   { label: 'Kiv', href: '/studio/kiv' },
+  { label: 'Zox', href: 'https://zox.samkiel.tech' },
   { label: 'SAMKIEL ID', href: 'https://accounts.samkiel.tech' },
 ]
 
@@ -69,15 +70,15 @@ const legalLinks = [
 export const Footer = () => {
   return (
     <motion.footer
-      className="relative bg-[#0A0A0A]"
+      className="relative bg-bg"
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] as const }}
     >
       {/* Top border with accent gradient fade */}
-      <div className="relative h-px w-full bg-[#27272A]">
-        <div className="absolute left-0 top-0 h-full w-40 bg-gradient-to-r from-[#E8FF47]/40 to-transparent" />
+      <div className="relative h-px w-full bg-line">
+        <div className="absolute left-0 top-0 h-full w-40 bg-gradient-to-r from-accent/40 to-transparent" />
       </div>
 
       <div className="mx-auto max-w-[1280px] px-6 pb-12 pt-20 md:px-12 lg:px-20">
@@ -94,10 +95,10 @@ export const Footer = () => {
                 priority
               />
             </Link>
-            <p className="mt-2 text-sm text-[#52525B]">
+            <p className="mt-2 text-sm text-dim">
               Software With Intention
             </p>
-            <p className="mt-3 text-[13px] leading-relaxed text-[#3F3F46]">
+            <p className="mt-3 text-[13px] leading-relaxed text-dim">
               Building software that matters, from Nigeria to the world.
             </p>
 
@@ -110,7 +111,7 @@ export const Footer = () => {
                   target={social.external ? '_blank' : undefined}
                   rel={social.external ? 'noopener noreferrer' : undefined}
                   aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#27272A] bg-transparent text-[#52525B] transition-all duration-200 hover:border-[#E8FF47]/30 hover:bg-[#E8FF47]/5 hover:text-[#E8FF47]"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-transparent text-dim transition-all duration-200 hover:border-accent/30 hover:bg-accent/5 hover:text-accent"
                 >
                   {social.icon}
                 </a>
@@ -123,7 +124,7 @@ export const Footer = () => {
 
             {/* Products column */}
             <div>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#E8FF47]">
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
                 Products
               </p>
               <ul className="flex flex-col gap-3">
@@ -134,14 +135,14 @@ export const Footer = () => {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-[#E8FF47]"
+                        className="text-sm text-muted transition-colors duration-200 hover:text-accent"
                       >
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-[#E8FF47]"
+                        className="text-sm text-muted transition-colors duration-200 hover:text-accent"
                       >
                         {link.label}
                       </Link>
@@ -153,7 +154,7 @@ export const Footer = () => {
 
             {/* Company column */}
             <div>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#E8FF47]">
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
                 Company
               </p>
               <ul className="flex flex-col gap-3">
@@ -162,14 +163,14 @@ export const Footer = () => {
                     {link.href.startsWith('/#') ? (
                       <a
                         href={link.href}
-                        className="text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-[#E8FF47]"
+                        className="text-sm text-muted transition-colors duration-200 hover:text-accent"
                       >
                         {link.label}
                       </a>
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-[#E8FF47]"
+                        className="text-sm text-muted transition-colors duration-200 hover:text-accent"
                       >
                         {link.label}
                       </Link>
@@ -181,7 +182,7 @@ export const Footer = () => {
 
             {/* Legal column */}
             <div>
-              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#E8FF47]">
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-accent">
                 Legal
               </p>
               <ul className="flex flex-col gap-3">
@@ -189,7 +190,7 @@ export const Footer = () => {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-[#A1A1AA] transition-colors duration-200 hover:text-[#E8FF47]"
+                      className="text-sm text-muted transition-colors duration-200 hover:text-accent"
                     >
                       {link.label}
                     </Link>
@@ -201,19 +202,19 @@ export const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 border-t border-[#27272A] pt-8">
+        <div className="mt-14 border-t border-line pt-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-center">
             <div className="text-center sm:text-left">
-              <p className="text-[13px] text-[#52525B]">
+              <p className="text-[13px] text-dim">
                 © {new Date().getFullYear()} SAMKIEL Technologies Limited. All rights reserved.
               </p>
-              <p className="mt-1 text-[11px] text-[#888888]">
+              <p className="mt-1 text-[11px] text-muted">
                 RC 9540139
               </p>
             </div>
             <a
               href="mailto:hello@samkiel.tech"
-              className="hidden text-[13px] text-[#52525B] transition-colors duration-200 hover:text-[#E8FF47] sm:block"
+              className="hidden text-[13px] text-dim transition-colors duration-200 hover:text-accent sm:block"
             >
               hello@samkiel.tech
             </a>

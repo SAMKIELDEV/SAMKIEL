@@ -7,7 +7,8 @@ import { Menu, X, ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const products = [
-  { label: 'Kiv', description: 'Daily check-in & micro-journaling', href: '/studio/kiv' },
+  { label: 'Kiv', description: 'Daily check-in and micro-journaling', href: '/studio/kiv' },
+  { label: 'Zox', description: 'An AI agent on WhatsApp', href: 'https://zox.samkiel.tech' },
 ]
 
 export const Navbar = () => {
@@ -55,13 +56,13 @@ export const Navbar = () => {
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
         scrolled && !menuOpen
-          ? 'bg-[#0A0A0A]/80 backdrop-blur-md border-b border-[#27272A]'
+          ? 'bg-bg/80 backdrop-blur-md border-b border-line'
           : 'bg-transparent'
       )}
     >
       <div className="mx-auto flex max-w-[1280px] items-center justify-between px-6 py-4 md:px-12 lg:px-20">
         {/* Icon logo */}
-        <Link href="/" className="inline-flex items-center">
+        <Link href="/" className="inline-flex items-center gap-2">
           <Image
             src="/assets/favicon.png"
             alt="SAMKIEL"
@@ -70,14 +71,14 @@ export const Navbar = () => {
             className="h-8 w-8"
             priority  
           />
-          <span className="text-lg font-bold text-white">SAMKIEL</span>
+          <span className="text-lg font-semibold text-white">SAMKIEL</span>
         </Link>
 
         {/* Desktop nav */}
         <div className="hidden items-center gap-8 md:flex">
           <Link
             href="/#about"
-            className="text-sm font-medium text-[#A1A1AA] transition-colors duration-200 hover:text-white"
+            className="text-sm font-medium text-muted transition-colors duration-200 hover:text-white"
           >
             About
           </Link>
@@ -86,7 +87,7 @@ export const Navbar = () => {
           <div ref={dropdownRef} className="relative">
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-1 text-sm font-medium text-[#A1A1AA] transition-colors duration-200 hover:text-white"
+              className="flex items-center gap-1 text-sm font-medium text-muted transition-colors duration-200 hover:text-white"
               id="products-dropdown-toggle"
             >
               Products
@@ -100,7 +101,7 @@ export const Navbar = () => {
             </button>
             <div
               className={cn(
-                'absolute left-1/2 top-full mt-3 w-64 -translate-x-1/2 rounded-xl border border-[#27272A] bg-[#111111] p-2 shadow-2xl transition-all duration-200',
+                'absolute left-1/2 top-full mt-3 w-64 -translate-x-1/2 rounded-xl border border-line bg-surface p-2 shadow-2xl transition-all duration-200',
                 dropdownOpen
                   ? 'pointer-events-auto translate-y-0 opacity-100'
                   : 'pointer-events-none -translate-y-2 opacity-0'
@@ -111,10 +112,10 @@ export const Navbar = () => {
                   key={product.href}
                   href={product.href}
                   onClick={() => setDropdownOpen(false)}
-                  className="group flex flex-col gap-0.5 rounded-lg px-4 py-3 transition-colors duration-150 hover:bg-[#1A1A1A]"
+                  className="group flex flex-col gap-0.5 rounded-lg px-4 py-3 transition-colors duration-150 hover:bg-surface-2"
                 >
                   <span className="text-sm font-semibold text-white">{product.label}</span>
-                  <span className="text-xs text-[#A1A1AA]">{product.description}</span>
+                  <span className="text-xs text-muted">{product.description}</span>
                 </Link>
               ))}
             </div>
@@ -122,9 +123,15 @@ export const Navbar = () => {
 
           <Link
             href="/agency"
-            className="text-sm font-medium text-[#A1A1AA] transition-colors duration-200 hover:text-white"
+            className="text-sm font-medium text-muted transition-colors duration-200 hover:text-white"
           >
             Agency
+          </Link>
+          <Link
+            href="/work"
+            className="text-sm font-medium text-muted transition-colors duration-200 hover:text-white"
+          >
+            Work
           </Link>
         </div>
 
@@ -133,7 +140,7 @@ export const Navbar = () => {
           href="https://accounts.samkiel.tech"
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden rounded-full bg-[#E8FF47] px-5 py-2.5 text-sm font-semibold text-[#0A0A0A] transition-all duration-200 hover:bg-[#d4eb3a] hover:shadow-[0_0_20px_rgba(232,255,71,0.3)] md:inline-flex"
+          className="hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-all duration-200 hover:bg-accent-hover hover:shadow-[0_0_20px_rgba(255,122,47,0.3)] md:inline-flex"
         >
           Create a SAMKIEL ID →
         </a>
@@ -152,7 +159,7 @@ export const Navbar = () => {
       {/* Mobile menu — full-screen overlay */}
       <div
         className={cn(
-          'fixed inset-0 top-0 z-[100] flex flex-col bg-[#0A0A0A] transition-all duration-300 md:hidden',
+          'fixed inset-0 top-0 z-[100] flex flex-col bg-bg transition-all duration-300 md:hidden',
           menuOpen
             ? 'pointer-events-auto opacity-100'
             : 'pointer-events-none opacity-0'
@@ -167,7 +174,7 @@ export const Navbar = () => {
               height={28}
               className="h-7 w-7"
             />
-            <span className="text-lg font-bold tracking-tight text-white">SAMKIEL</span>
+            <span className="text-lg font-semibold tracking-tight text-white">SAMKIEL</span>
           </Link>
           <button
             onClick={() => setMenuOpen(false)}
@@ -179,26 +186,26 @@ export const Navbar = () => {
         </div>
 
         <div className="flex flex-1 flex-col overflow-y-auto px-6 pt-8 pb-12">
-          <nav className="flex flex-col border-t border-[#27272A]/30">
+          <nav className="flex flex-col border-t border-line/30">
             <Link
               href="/#about"
               onClick={handleNavClick}
-              className="flex items-center justify-between border-b border-[#27272A]/30 py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-[#E8FF47]"
-              style={{ fontFamily: 'var(--font-display), sans-serif' }}
+              className="flex items-center justify-between border-b border-line/30 py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-accent"
+              style={{ fontFamily: 'var(--font-geist-src), sans-serif' }}
             >
               About
             </Link>
-            <div className="flex flex-col border-b border-[#27272A]/30">
+            <div className="flex flex-col border-b border-line/30">
               <button
                 onClick={() => setMobileDropdownOpen(!mobileDropdownOpen)}
-                className="flex items-center justify-between py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-[#E8FF47]"
-                style={{ fontFamily: 'var(--font-display), sans-serif' }}
+                className="flex items-center justify-between py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-accent"
+                style={{ fontFamily: 'var(--font-geist-src), sans-serif' }}
               >
                 Products
                 <ChevronDown 
                   size={20} 
                   className={cn(
-                    "text-[#52525B] transition-transform duration-300",
+                    "text-dim transition-transform duration-300",
                     mobileDropdownOpen && "rotate-180"
                   )} 
                 />
@@ -210,25 +217,32 @@ export const Navbar = () => {
                 <Link
                   href="/studio/kiv"
                   onClick={handleNavClick}
-                  className="text-lg text-[#A1A1AA] hover:text-[#E8FF47]"
+                  className="text-lg text-muted hover:text-accent"
                 >
                   Kiv — Daily check-in
                 </Link>
+                <a
+                  href="https://zox.samkiel.tech"
+                  onClick={handleNavClick}
+                  className="text-lg text-muted hover:text-accent"
+                >
+                  Zox — AI agent on WhatsApp
+                </a>
               </div>
             </div>
             <Link
               href="/agency"
               onClick={handleNavClick}
-              className="flex items-center justify-between border-b border-[#27272A]/30 py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-[#E8FF47]"
-              style={{ fontFamily: 'var(--font-display), sans-serif' }}
+              className="flex items-center justify-between border-b border-line/30 py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-accent"
+              style={{ fontFamily: 'var(--font-geist-src), sans-serif' }}
             >
               Agency
             </Link>
             <Link
               href="/work"
               onClick={handleNavClick}
-              className="flex items-center justify-between border-b border-[#27272A]/30 py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-[#E8FF47]"
-              style={{ fontFamily: 'var(--font-display), sans-serif' }}
+              className="flex items-center justify-between border-b border-line/30 py-6 text-2xl font-semibold tracking-tight text-white transition-colors hover:text-accent"
+              style={{ fontFamily: 'var(--font-geist-src), sans-serif' }}
             >
               Work
             </Link>
@@ -240,14 +254,14 @@ export const Navbar = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleNavClick}
-              className="inline-flex h-14 items-center justify-center rounded-xl bg-[#E8FF47] text-base font-semibold text-[#0A0A0A] transition-all hover:bg-[#d4eb3a] hover:shadow-[0_0_30px_rgba(232,255,71,0.2)]"
+              className="inline-flex h-14 items-center justify-center rounded-xl bg-accent text-base font-semibold text-bg transition-all hover:bg-accent-hover hover:shadow-[0_0_30px_rgba(255,122,47,0.2)]"
             >
               Create a SAMKIEL ID
             </a>
             <Link
               href="/work"
               onClick={handleNavClick}
-              className="inline-flex h-14 items-center justify-center rounded-xl border border-[#27272A] bg-transparent text-base font-semibold text-white transition-all hover:bg-white/5"
+              className="inline-flex h-14 items-center justify-center rounded-xl border border-line bg-transparent text-base font-semibold text-white transition-all hover:bg-white/5"
             >
               Explore Portfolio
             </Link>

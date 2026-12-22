@@ -15,8 +15,8 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Arms />
-      <SamkielID />
       <Studio />
+      <SamkielID />
       <Agency />
       <About />
       <Community />

@@ -1,135 +1,172 @@
-'use client'
-
-import { motion } from 'framer-motion'
-import { ArrowRight, ExternalLink } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react'
+import { Container, Reveal } from '@/components/ui/Reveal'
+import { ZoxChat } from '@/components/ui/ZoxChat'
 
 interface Product {
   name: string
-  tagline: string
+  host: string
+  url: string
+  detailUrl?: string
+  logo: string
+  status: 'Live' | 'Beta'
+  headline: string
+  accent: string
   description: string
-  detailUrl: string
-  liveUrl: string
-  status: 'Live' | 'Beta' | 'Coming Soon'
-  logo?: string
+  points: string[]
+  visual: 'kiv' | 'zox'
 }
 
 const products: Product[] = [
   {
-    name: 'Kiv',
-    tagline: 'Your daily check-in. Simplified.',
-    description:
-      'A micro-journaling app for people who want a simple, intentional way to reflect each day. Built on SAMKIEL ID.',
-    detailUrl: '/studio/kiv',
-    liveUrl: 'https://kiv.samkiel.tech',
+    name: 'Zox',
+    host: 'zox.samkiel.tech',
+    url: 'https://zox.samkiel.tech',
+    logo: '/assets/zox-icon.svg',
     status: 'Beta',
+    headline: 'Text it.',
+    accent: 'Zox gets to the point.',
+    description:
+      'An AI agent on WhatsApp. Ask a question, send a PDF or snap a photo of a problem, and Zox answers right in the chat.',
+    points: [
+      'Chat, search, PDFs, images and voice notes',
+      'Lives in WhatsApp, with no app to install',
+      'Pay as you go with credits',
+    ],
+    visual: 'zox',
+  },
+  {
+    name: 'Kiv',
+    host: 'kiv.samkiel.tech',
+    url: 'https://kiv.samkiel.tech',
+    detailUrl: '/studio/kiv',
     logo: '/assets/kiv-logo.ico',
+    status: 'Beta',
+    headline: 'Your daily check-in.',
+    accent: 'Simplified.',
+    description:
+      'A micro-journaling app for people who want a simple, intentional way to reflect each day.',
+    points: [
+      'A simple prompt each day, no streaks to break',
+      'Lightweight entries, no word counts or templates',
+      'Sign in with your SAMKIEL ID',
+    ],
+    visual: 'kiv',
   },
 ]
 
-const statusColor: Record<Product['status'], string> = {
-  Live: 'bg-emerald-500',
-  Beta: 'bg-amber-400',
-  'Coming Soon': 'bg-[#52525B]',
-}
-
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12 },
-  },
-}
-
-const item = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-}
-
 export const Studio = () => {
   return (
-    <section id="studio" className="border-t border-[#27272A] py-12 md:py-16">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
-        {/* Header */}
-        <motion.div
-          className="mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
-        >
-          <span className="section-label">Studio</span>
-          <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
-            What We&apos;re Building
-          </h2>
-        </motion.div>
+    <section id="studio" className="border-t border-line py-24 md:py-32">
+      <Container>
+        <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <span className="section-label">Studio</span>
+            <h2 className="max-w-2xl text-4xl leading-[1.05] md:text-6xl">
+              What we&apos;re <span className="serif-accent text-accent">building.</span>
+            </h2>
+          </div>
+          <p className="max-w-sm text-[15px] leading-relaxed text-muted">
+            Products we design, own and run ourselves. Each one has its own home, and they all share
+            one SAMKIEL ID.
+          </p>
+        </Reveal>
 
-        {/* Product cards grid — ready for multiple products */}
-        <motion.div
-          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {products.map((product) => (
-            <motion.div
-              key={product.name}
-              variants={item}
-              className="group relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#111111] p-8 transition-all duration-300 hover:border-[#E8FF47]/30 hover:shadow-[0_0_40px_rgba(232,255,71,0.06)]"
-            >
-              {/* Status badge */}
-              <div className="mb-6 flex items-center gap-2">
-                <span className={`h-2 w-2 rounded-full ${statusColor[product.status]}`} />
-                <span className="text-xs font-medium text-[#A1A1AA]">{product.status}</span>
-              </div>
+        <div className="mt-14 space-y-4">
+          {products.map((p, i) => (
+            <Reveal key={p.name} delay={i * 0.08}>
+              <article className="grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-surface lg:grid-cols-2">
+                <div className={`flex flex-col p-8 md:p-12 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                  <div className="flex items-center gap-3">
+                    <img src={p.logo} alt="" className="h-10 w-10 rounded-xl" />
+                    <div>
+                      <h3 className="text-2xl">{p.name}</h3>
+                      <p className="text-sm text-muted">{p.host}</p>
+                    </div>
+                    <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs text-muted">
+                      <span className={`h-1.5 w-1.5 rounded-full ${p.status === 'Live' ? 'bg-emerald-400' : 'bg-amber-400'}`} />
+                      {p.status}
+                    </span>
+                  </div>
 
-              {/* Product info */}
-              <div className="mb-1 flex items-center gap-3">
-                {product.logo && (
-                  <img src={product.logo} alt="" className="h-8 w-8 rounded-lg" />
-                )}
-                <h3 className="text-2xl font-bold text-white md:text-3xl">
-                  {product.name}
-                </h3>
-              </div>
-              <p className="mb-3 text-sm font-medium text-[#E8FF47]">
-                {product.tagline}
-              </p>
-              <p className="mb-8 text-sm leading-relaxed text-[#A1A1AA]">
-                {product.description}
-              </p>
+                  <p className="mt-10 text-2xl leading-snug text-text md:text-3xl">
+                    {p.headline} <span className="serif-accent text-accent">{p.accent}</span>
+                  </p>
+                  <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{p.description}</p>
 
-              {/* CTAs */}
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href={product.detailUrl}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-all duration-200 hover:gap-3 hover:text-[#E8FF47]"
+                  <ul className="mt-8 space-y-3">
+                    {p.points.map((pt) => (
+                      <li key={pt} className="flex items-center gap-3 text-sm text-text">
+                        <Check size={16} className="shrink-0 text-accent" />
+                        {pt}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap gap-3 pt-10">
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 text-sm font-medium text-bg transition-colors hover:bg-accent-hover"
+                    >
+                      Open {p.name}
+                      <ArrowUpRight size={16} />
+                    </a>
+                    {p.detailUrl && (
+                      <Link
+                        href={p.detailUrl}
+                        className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-3 text-sm font-medium text-text transition-colors hover:border-line-strong"
+                      >
+                        Learn more
+                        <ArrowRight size={16} />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+
+                <div
+                  className={`relative min-h-[340px] border-t border-line bg-surface-2 lg:border-t-0 ${
+                    i % 2 === 1 ? 'lg:order-1 lg:border-r' : 'lg:border-l'
+                  }`}
                 >
-                  Learn More
-                  <ArrowRight size={14} />
-                </Link>
-                <a
-                  href={product.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-[#A1A1AA] transition-all duration-200 hover:text-white"
-                >
-                  Try Kiv
-                  <ExternalLink size={14} />
-                </a>
-              </div>
-
-              {/* Hover glow */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-[#E8FF47]/5 opacity-0 blur-[60px] transition-opacity duration-500 group-hover:opacity-100" />
-            </motion.div>
+                  {p.visual === 'kiv' ? (
+                    <Image
+                      src="/assets/kiv-hero.png"
+                      alt="An open Kiv journal with a fountain pen"
+                      fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full items-center justify-center p-8">
+                      <ZoxChat />
+                    </div>
+                  )}
+                </div>
+              </article>
+            </Reveal>
           ))}
-        </motion.div>
-      </div>
+        </div>
+
+        <Reveal delay={0.15}>
+          <div className="mt-4 flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-line p-6 sm:flex-row sm:items-center md:px-8">
+            <p className="text-sm text-muted">
+              More from the studio is on the way. Follow the build to hear first.
+            </p>
+            <a
+              href="https://whatsapp.com/channel/0029VbCuacC8kyyDI9XopD1G"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm font-medium text-text transition-colors hover:text-accent"
+            >
+              Join the WhatsApp channel
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </Reveal>
+      </Container>
     </section>
   )
 }

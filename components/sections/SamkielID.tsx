@@ -1,118 +1,54 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.2,
-    },
-  },
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.16, 1, 0.3, 1] as const,
-    },
-  },
-}
+import { Container, Reveal } from '@/components/ui/Reveal'
 
 export const SamkielID = () => {
   return (
-    <section id="samkiel-id" className="relative overflow-hidden py-12 md:py-16">
-      {/* Background Treatment: Subtle accent tint over #0A0A0A with a bordered card effect */}
-      <div className="absolute inset-0 bg-[#0A0A0A]" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(232,255,71,0.03)_0%,transparent_70%)]" />
-      
-      <div className="mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
-        <motion.div
-          className="relative overflow-hidden rounded-3xl border border-white/5 bg-white/[0.02] p-8 md:p-16 lg:p-20"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={containerVariants}
-        >
-          {/* Subtle accent glow on the border/top */}
-          <div className="absolute -top-[1px] left-1/2 h-[1px] w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#E8FF47]/20 to-transparent" />
-          
-          <div className="relative z-10 max-w-2xl">
-            <motion.span 
-              className="section-label"
-              variants={itemVariants}
-            >
-              SAMKIEL ID
-            </motion.span>
-            
-            <motion.h2 
-              className="font-display mb-6 text-4xl font-bold tracking-tight text-white md:text-6xl"
-              variants={itemVariants}
-            >
-              One account.<br />Every product.
-            </motion.h2>
-            
-            <motion.p 
-              className="font-body mb-10 text-lg leading-relaxed text-text-muted md:text-xl"
-              variants={itemVariants}
-            >
-              Create your SAMKIEL ID and access Kiv — and everything we ship next. 
-              One login, built into every SAMKIEL Studio product.
-            </motion.p>
-            
-            <motion.div 
-              className="mb-8 flex flex-wrap gap-4"
-              variants={itemVariants}
-            >
-              <a
-                href="https://accounts.samkiel.tech"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-bold text-black transition-transform hover:scale-[1.02] active:scale-[0.98]"
-              >
-                Create a SAMKIEL ID
-                <ArrowRight size={18} />
-              </a>
-              
-              <a
-                href="https://accounts.samkiel.tech"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-8 py-4 text-sm font-bold text-white transition-all hover:bg-white/10 active:scale-[0.98]"
-              >
-                Learn More
-                <ArrowRight size={18} />
-              </a>
-            </motion.div>
-            
-            <motion.p 
-              className="font-body text-sm text-text-muted"
-              variants={itemVariants}
-            >
-              Already have an account?{' '}
-              <a 
-                href="https://accounts.samkiel.tech/login" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-white transition-colors hover:text-accent"
-              >
-                Sign in →
-              </a>
-            </motion.p>
+    <section id="samkiel-id" className="py-6 md:py-10">
+      <Container>
+        <Reveal>
+          <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-8 md:p-14">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full blur-[110px]"
+              style={{ background: 'rgba(255,122,47,0.16)' }}
+            />
+            <div className="relative grid grid-cols-1 items-end gap-10 lg:grid-cols-[1.3fr_1fr]">
+              <div>
+                <span className="section-label">SAMKIEL ID</span>
+                <h2 className="text-4xl leading-[1.05] md:text-5xl">
+                  One account. <span className="serif-accent text-accent">Every product.</span>
+                </h2>
+                <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-muted md:text-base">
+                  Create your SAMKIEL ID and get into Kiv, Zox and everything we ship next. One login,
+                  built into every SAMKIEL Studio product.
+                </p>
+              </div>
+              <div className="flex flex-col gap-4 lg:items-end">
+                <a
+                  href="https://accounts.samkiel.tech"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-bg transition-colors hover:bg-accent-hover"
+                >
+                  Create a SAMKIEL ID
+                  <ArrowRight size={16} />
+                </a>
+                <p className="text-sm text-muted">
+                  Already have one?{' '}
+                  <a
+                    href="https://accounts.samkiel.tech/login"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-text underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent"
+                  >
+                    Sign in
+                  </a>
+                </p>
+              </div>
+            </div>
           </div>
-
-          {/* Decorative architectural element - subtle glow */}
-          <div className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-[#E8FF47]/5 blur-[120px]" />
-          <div className="pointer-events-none absolute -bottom-20 -left-20 h-96 w-96 rounded-full bg-white/5 blur-[100px]" />
-        </motion.div>
-      </div>
+        </Reveal>
+      </Container>
     </section>
   )
 }

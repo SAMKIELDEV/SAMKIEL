@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function KivPage() {
   return (
-    <main className="min-h-screen bg-[#0A0A0A]">
+    <main className="min-h-screen bg-bg">
       <Navbar />
       <KivContent />
       <Footer />

@@ -4,24 +4,24 @@ import Link from "next/link";
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-[#0A0A0A] text-[#FAFAFA]">
+    <main className="min-h-screen bg-bg text-text">
       <Navbar />
       <div className="mx-auto max-w-4xl px-6 py-24 sm:py-32">
         <div className="mb-12">
           <Link 
             href="/"
-            className="text-sm font-medium text-[#A1A1AA] hover:text-[#E8FF47] transition-colors flex items-center gap-2 mb-8 group"
+            className="text-sm font-medium text-muted hover:text-accent transition-colors flex items-center gap-2 mb-8 group"
           >
             <span className="group-hover:-translate-x-1 transition-transform inline-block">←</span> Back to Home
           </Link>
-          <h1 className="text-4xl sm:text-5xl font-bold tracking-tight mb-4">Privacy Policy</h1>
-          <p className="text-[#A1A1AA] text-lg">Effective Date: April 2026</p>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight mb-4">Privacy Policy</h1>
+          <p className="text-muted text-lg">Effective Date: April 2026</p>
         </div>
 
-        <div className="max-w-none space-y-8 text-[#A1A1AA] leading-relaxed">
+        <div className="max-w-none space-y-8 text-muted leading-relaxed">
           <section>
             <p>
-              Welcome to <strong className="text-white">SAMKIEL</strong>. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website at <Link href="https://samkiel.tech" className="text-[#E8FF47] hover:underline">samkiel.tech</Link> or use any of our studio products.
+              Welcome to <strong className="text-white">SAMKIEL</strong>. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website at <Link href="https://samkiel.tech" className="text-accent hover:underline">samkiel.tech</Link> or use any of our studio products.
             </p>
             <p>
               At SAMKIEL, we are committed to protecting your privacy in accordance with the <strong className="text-white">Nigeria Data Protection Regulation (NDPR)</strong> and other applicable laws.
@@ -92,7 +92,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-white">Right to data portability:</strong> you can request your data in a portable format.</li>
             </ul>
             <p className="mt-4">
-              To exercise any of these rights, contact us at <a href="mailto:hello@samkiel.tech" className="text-[#E8FF47] hover:underline">hello@samkiel.tech</a>. We will respond within 30 days.
+              To exercise any of these rights, contact us at <a href="mailto:hello@samkiel.tech" className="text-accent hover:underline">hello@samkiel.tech</a>. We will respond within 30 days.
             </p>
           </section>
 
@@ -106,7 +106,7 @@ export default function PrivacyPolicy() {
           <section>
             <h2 className="text-2xl font-semibold text-white mt-8 mb-4">8. Children&apos;s Privacy</h2>
             <p>
-              SAMKIEL&apos;s website and products are not directed at children under the age of 18. We do not knowingly collect personal data from children. If you believe we have inadvertently collected data from a minor, please contact us immediately at <a href="mailto:hello@samkiel.tech" className="text-[#E8FF47] hover:underline">hello@samkiel.tech</a> and we will delete it promptly.
+              SAMKIEL&apos;s website and products are not directed at children under the age of 18. We do not knowingly collect personal data from children. If you believe we have inadvertently collected data from a minor, please contact us immediately at <a href="mailto:hello@samkiel.tech" className="text-accent hover:underline">hello@samkiel.tech</a> and we will delete it promptly.
             </p>
           </section>
 
@@ -115,7 +115,7 @@ export default function PrivacyPolicy() {
             <p>
               If you have questions, concerns, or complaints about how we handle your personal data, please contact us:
             </p>
-            <div className="bg-[#111111] p-6 rounded-xl border border-[#27272A] mt-4">
+            <div className="bg-surface p-6 rounded-xl border border-line mt-4">
               <p><strong className="text-white">Email:</strong> hello@samkiel.tech</p>
             </div>
             <p className="mt-4 text-sm italic">

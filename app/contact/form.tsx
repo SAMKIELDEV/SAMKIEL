@@ -37,7 +37,7 @@ const socials = [
   {
     label: 'hello@samkiel.tech',
     href: 'mailto:hello@samkiel.tech',
-    icon: <Mail size={16} className="text-[#E8FF47]" />,
+    icon: <Mail size={16} className="text-accent" />,
     external: false,
   },
   {
@@ -91,7 +91,7 @@ export const ContactForm = () => {
   }
 
   const inputClasses =
-    'w-full rounded-lg border border-[#27272A] bg-[#111111] px-4 py-3.5 text-sm text-white placeholder-[#52525B] outline-none transition-all duration-200 focus:border-[#E8FF47]/50 focus:ring-1 focus:ring-[#E8FF47]/20'
+    'w-full rounded-lg border border-line bg-surface px-4 py-3.5 text-sm text-white placeholder-dim outline-none transition-all duration-200 focus:border-accent/50 focus:ring-1 focus:ring-accent/20'
 
   return (
     <section className="pt-32 pb-24 md:pt-40 md:pb-32">
@@ -104,10 +104,10 @@ export const ContactForm = () => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
         >
           <span className="section-label">Contact</span>
-          <h1 className="text-4xl font-bold tracking-tight text-white md:text-6xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-white md:text-6xl">
             Start a Project
           </h1>
-          <p className="mt-4 max-w-lg text-base text-[#A1A1AA] md:text-lg">
+          <p className="mt-4 max-w-lg text-base text-muted md:text-lg">
             Tell us what you&apos;re building. We&apos;ll take it from there.
           </p>
         </motion.div>
@@ -153,7 +153,7 @@ export const ContactForm = () => {
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-full bg-[#E8FF47] px-7 py-3.5 text-sm font-semibold text-[#0A0A0A] transition-all duration-200 hover:bg-[#d4eb3a] hover:shadow-[0_0_30px_rgba(232,255,71,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition-all duration-200 hover:bg-accent-hover hover:shadow-[0_0_30px_rgba(255,122,47,0.25)] disabled:cursor-not-allowed disabled:opacity-50"
               id="contact-submit"
             >
               {loading ? 'Sending...' : 'Send Message →'}
@@ -168,7 +168,7 @@ export const ContactForm = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <div>
-              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">
+              <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-muted">
                 Direct contact
               </p>
               <div className="space-y-4">
@@ -178,21 +178,21 @@ export const ContactForm = () => {
                       href={social.href}
                       target={social.external ? '_blank' : undefined}
                       rel={social.external ? 'noopener noreferrer' : undefined}
-                      className="flex items-center gap-3 text-sm text-[#FAFAFA] transition-colors duration-200 hover:text-[#E8FF47]"
+                      className="flex items-center gap-3 text-sm text-text transition-colors duration-200 hover:text-accent"
                     >
-                      <span className="text-[#E8FF47]">{social.icon}</span>
+                      <span className="text-accent">{social.icon}</span>
                       {social.label}
                     </a>
                 ))}
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#27272A] bg-[#111111] p-6">
-              <p className="text-sm leading-relaxed text-[#A1A1AA]">
+            <div className="rounded-xl border border-line bg-surface p-6">
+              <p className="text-sm leading-relaxed text-muted">
                 Prefer a quick chat? Drop us an email at{' '}
                 <a
                   href="mailto:hello@samkiel.tech"
-                  className="text-[#E8FF47] hover:underline"
+                  className="text-accent hover:underline"
                 >
                   hello@samkiel.tech
                 </a>{' '}

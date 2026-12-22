@@ -1,80 +1,56 @@
-'use client'
-
-import { motion } from 'framer-motion'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-}
-
-const item = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-}
+import { Container, Reveal } from '@/components/ui/Reveal'
 
 const arms = [
   {
+    n: '01',
     label: 'Agency',
     headline: 'We build for you.',
     body: 'Custom software, designed and delivered with care. From web apps to AI products, we work with clients to solve real problems.',
-    cta: 'Work With Us',
-    href: '/#agency',
+    cta: 'Work with us',
+    href: '/agency',
   },
   {
+    n: '02',
     label: 'Studio',
     headline: 'We build for everyone.',
-    body: 'Products we design, own, and ship ourselves. Built on SAMKIEL ID — one account, every product.',
-    cta: 'See Our Products',
+    body: 'Products we design, own and ship ourselves. All built on SAMKIEL ID: one account, every product.',
+    cta: 'See our products',
     href: '/#studio',
   },
 ]
 
 export const Arms = () => {
   return (
-    <section id="arms" className="border-t border-[#27272A] py-12 md:py-16">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
-        <motion.div
-          className="grid grid-cols-1 gap-6 md:grid-cols-2"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {arms.map((arm) => (
-            <motion.div
-              key={arm.label}
-              variants={item}
-              className="group relative overflow-hidden rounded-2xl border border-[#27272A] bg-[#111111] p-8 transition-all duration-300 hover:border-[#3F3F46] md:p-10"
-            >
-              <span className="section-label">{arm.label}</span>
-              <h3 className="mb-4 text-2xl font-bold tracking-tight text-white md:text-3xl">
-                {arm.headline}
-              </h3>
-              <p className="mb-8 max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-                {arm.body}
-              </p>
-              <a
-                href={arm.href}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#E8FF47] transition-all duration-200 hover:gap-3"
-              >
-                {arm.cta}
-                <ArrowRight size={14} />
-              </a>
+    <section id="arms" className="border-t border-line py-24 md:py-32">
+      <Container>
+        <Reveal>
+          <span className="section-label">What we do</span>
+          <h2 className="max-w-3xl text-4xl leading-[1.05] md:text-6xl">
+            Two arms. <span className="serif-accent text-muted">One standard.</span>
+          </h2>
+        </Reveal>
 
-              {/* Hover glow */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-[#E8FF47]/5 opacity-0 blur-[60px] transition-opacity duration-500 group-hover:opacity-100" />
-            </motion.div>
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+          {arms.map((arm, i) => (
+            <Reveal key={arm.label} delay={i * 0.08} className="bg-bg">
+              <Link href={arm.href} className="group flex h-full flex-col p-8 transition-colors hover:bg-surface md:p-12">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="font-mono text-dim">{arm.n}</span>
+                  <span className="text-accent">{arm.label}</span>
+                </div>
+                <h3 className="mt-16 text-3xl md:text-4xl">{arm.headline}</h3>
+                <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{arm.body}</p>
+                <span className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-text transition-all group-hover:gap-3 group-hover:text-accent">
+                  {arm.cta}
+                  <ArrowRight size={15} />
+                </span>
+              </Link>
+            </Reveal>
           ))}
-        </motion.div>
-      </div>
+        </div>
+      </Container>
     </section>
   )
 }

@@ -1,143 +1,66 @@
-'use client'
+import Link from 'next/link'
+import { ArrowRight, Globe, Smartphone, Bot, Palette, Server, MessageSquare, type LucideIcon } from 'lucide-react'
+import { Container, Reveal } from '@/components/ui/Reveal'
 
-import { motion } from 'framer-motion'
-import {
-  Globe,
-  Smartphone,
-  Bot,
-  Palette,
-  Server,
-  MessageSquare,
-  type LucideIcon,
-} from 'lucide-react'
-
-interface Service {
-  icon: LucideIcon
-  title: string
-  description: string
-}
-
-const services: Service[] = [
-  {
-    icon: Globe,
-    title: 'Web Development',
-    description: 'Fast, responsive web applications built for scale',
-  },
-  {
-    icon: Smartphone,
-    title: 'Mobile Apps',
-    description: 'Cross-platform apps with a native feel',
-  },
-  {
-    icon: Bot,
-    title: 'AI Products',
-    description: 'Intelligent features, automation, and AI-native tools',
-  },
-  {
-    icon: Palette,
-    title: 'UI/UX Design',
-    description: 'Intuitive, beautiful interfaces that people actually use',
-  },
-  {
-    icon: Server,
-    title: 'Backend & APIs',
-    description: 'Scalable servers, databases, and integrations',
-  },
-  {
-    icon: MessageSquare,
-    title: 'Digital Consulting',
-    description: 'Technical strategy and direction for teams moving fast',
-  },
+const services: { icon: LucideIcon; title: string; description: string }[] = [
+  { icon: Globe, title: 'Web development', description: 'Fast, responsive web applications built for scale.' },
+  { icon: Smartphone, title: 'Mobile apps', description: 'Cross-platform apps with a native feel.' },
+  { icon: Bot, title: 'AI products', description: 'Intelligent features, automation and AI-native tools.' },
+  { icon: Palette, title: 'UI/UX design', description: 'Clear, considered interfaces people actually enjoy using.' },
+  { icon: Server, title: 'Backend and APIs', description: 'Scalable servers, databases and integrations.' },
+  { icon: MessageSquare, title: 'Digital consulting', description: 'Technical strategy for teams moving fast.' },
 ]
-
-const container = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.08 },
-  },
-}
-
-const item = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] as const },
-  },
-}
 
 export const Agency = () => {
   return (
-    <section id="agency" className="border-t border-[#27272A] py-12 md:py-16">
-      <div className="mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
-        {/* Header */}
-        <motion.div
-          className="mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
-        >
-          <span className="section-label">Agency</span>
-          <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
-            The Agency
-          </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-[#A1A1AA]">
-            We solve problems through software.
-          </p>
-        </motion.div>
-
-        {/* Service cards grid */}
-        <motion.div
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          {services.map((service) => {
-            const Icon = service.icon
-            return (
-              <motion.div
-                key={service.title}
-                variants={item}
-                className="group rounded-xl border border-[#27272A] bg-[#111111] p-6 transition-all duration-300 hover:border-[#3F3F46] hover:shadow-[0_0_30px_rgba(232,255,71,0.04)]"
+    <section id="agency" className="border-t border-line py-24 md:py-32">
+      <Container>
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1fr_1.4fr]">
+          <Reveal className="lg:sticky lg:top-32 lg:self-start">
+            <span className="section-label">Agency</span>
+            <h2 className="text-4xl leading-[1.05] md:text-6xl">
+              We solve problems <span className="serif-accent text-accent">through software.</span>
+            </h2>
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">
+              You bring the problem. We design, build and ship the software that solves it, end to
+              end.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-medium text-bg transition-colors hover:bg-accent-hover"
               >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8FF47]/10">
-                  <Icon
-                    size={20}
-                    className="text-[#E8FF47] transition-transform duration-300 group-hover:scale-110"
-                  />
-                </div>
-                <h3 className="mb-2 text-base font-semibold text-white">
-                  {service.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#A1A1AA]">
-                  {service.description}
-                </p>
-              </motion.div>
-            )
-          })}
-        </motion.div>
+                Start a project
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href="/agency"
+                className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 text-sm font-medium text-text transition-colors hover:border-line-strong"
+              >
+                About the agency
+              </Link>
+            </div>
+          </Reveal>
 
-        {/* CTA */}
-        <motion.div
-          className="mt-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <a
-            href="/contact"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#E8FF47] transition-all duration-200 hover:gap-3"
-          >
-            Start a Project
-            <span className="text-base">→</span>
-          </a>
-        </motion.div>
-      </div>
+          <ul className="divide-y divide-line border-y border-line">
+            {services.map((s, i) => {
+              const Icon = s.icon
+              return (
+                <Reveal as="li" key={s.title} delay={i * 0.04}>
+                  <div className="group flex items-center gap-5 py-6 md:gap-8 md:py-7">
+                    <span className="w-8 font-mono text-sm text-dim">{String(i + 1).padStart(2, '0')}</span>
+                    <div className="flex-1">
+                      <h3 className="text-xl transition-colors group-hover:text-accent md:text-2xl">{s.title}</h3>
+                      <p className="mt-1 text-sm text-muted">{s.description}</p>
+                    </div>
+                    <Icon size={22} className="shrink-0 text-dim transition-colors group-hover:text-accent" />
+                  </div>
+                </Reveal>
+              )
+            })}
+          </ul>
+        </div>
+      </Container>
     </section>
   )
 }

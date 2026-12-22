@@ -1,21 +1,21 @@
 import type { Metadata } from 'next'
-import { Syne, Figtree } from 'next/font/google'
+import { Geist, Instrument_Serif } from 'next/font/google'
 import { Toaster } from 'sonner'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import './globals.css'
 
-const syne = Syne({
+const geist = Geist({
   subsets: ['latin'],
-  weight: ['400', '700'],
-  variable: '--font-syne-src',
+  variable: '--font-geist-src',
 })
 
-const figtree = Figtree({
+const serif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-figtree-src',
+  weight: '400',
+  style: ['normal', 'italic'],
+  variable: '--font-serif-src',
 })
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${geist.variable} ${serif.variable}`}>
       <body>
         {children}
         <Analytics />

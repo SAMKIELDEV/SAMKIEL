@@ -125,7 +125,7 @@ const projects: Project[] = [
     href: 'https://pgpoetry.samkiel.dev',
     display: 'pgpoetry.samkiel.dev',
     initials: 'PG',
-    accent: 'linear-gradient(135deg, rgba(232,255,71,0.16) 0%, rgba(232,255,71,0.02) 100%)',
+    accent: 'linear-gradient(135deg, rgba(255,122,47,0.16) 0%, rgba(255,122,47,0.02) 100%)',
     logo: '/assets/pg_logo.png',
     status: 'Live',
   },
@@ -160,7 +160,7 @@ export const AgencyContent = () => {
           className="pointer-events-none absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 rounded-full opacity-15 blur-[120px]"
           style={{
             background:
-              'radial-gradient(circle, rgba(232,255,71,0.4) 0%, transparent 70%)',
+              'radial-gradient(circle, rgba(255,122,47,0.4) 0%, transparent 70%)',
           }}
         />
 
@@ -171,10 +171,10 @@ export const AgencyContent = () => {
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] as const }}
         >
           <span className="section-label">Agency</span>
-          <h1 className="max-w-4xl text-5xl font-bold tracking-tight text-white md:text-7xl lg:text-8xl">
+          <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-white md:text-7xl lg:text-8xl">
             Software, built to your spec.
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#A1A1AA] md:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
             The Agency is SAMKIEL&apos;s client-facing arm. You bring the problem; we
             design, build, and ship the software that solves it — end to end, with
             no hand-waving in between.
@@ -183,14 +183,14 @@ export const AgencyContent = () => {
           <div className="mt-10 flex flex-row flex-wrap items-center gap-4">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#E8FF47] px-7 py-3.5 text-sm font-semibold text-[#0A0A0A] transition-all duration-200 hover:bg-[#d4eb3a] hover:shadow-[0_0_30px_rgba(232,255,71,0.25)]"
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-semibold text-bg transition-all duration-200 hover:bg-accent-hover hover:shadow-[0_0_30px_rgba(255,122,47,0.25)]"
             >
               Start a Project
               <ArrowRight size={14} />
             </Link>
             <a
               href="#client-work"
-              className="inline-flex items-center gap-2 rounded-full border border-[#27272A] px-7 py-3.5 text-sm font-medium text-[#FAFAFA] transition-all duration-200 hover:border-[#A1A1AA] hover:text-white"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-sm font-medium text-text transition-all duration-200 hover:border-muted hover:text-white"
             >
               See the work
             </a>
@@ -199,7 +199,7 @@ export const AgencyContent = () => {
       </section>
 
       {/* What we do */}
-      <section className="border-t border-[#27272A] py-24 md:py-32">
+      <section className="border-t border-line py-24 md:py-32">
         <div className="mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
           <motion.div
             className="mb-16"
@@ -209,10 +209,10 @@ export const AgencyContent = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
           >
             <span className="section-label">What We Do</span>
-            <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
               One team, the whole stack.
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#A1A1AA]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
               From the first wireframe to the production deploy — the people who
               design it are the people who ship it.
             </p>
@@ -231,18 +231,18 @@ export const AgencyContent = () => {
                 <motion.div
                   key={service.title}
                   variants={item}
-                  className="group rounded-xl border border-[#27272A] bg-[#111111] p-6 transition-all duration-300 hover:border-[#3F3F46] hover:shadow-[0_0_30px_rgba(232,255,71,0.04)]"
+                  className="group rounded-xl border border-line bg-surface p-6 transition-all duration-300 hover:border-line-strong hover:shadow-[0_0_30px_rgba(255,122,47,0.04)]"
                 >
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#E8FF47]/10">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10">
                     <Icon
                       size={20}
-                      className="text-[#E8FF47] transition-transform duration-300 group-hover:scale-110"
+                      className="text-accent transition-transform duration-300 group-hover:scale-110"
                     />
                   </div>
                   <h3 className="mb-2 text-base font-semibold text-white">
                     {service.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#A1A1AA]">
+                  <p className="text-sm leading-relaxed text-muted">
                     {service.description}
                   </p>
                 </motion.div>
@@ -253,7 +253,7 @@ export const AgencyContent = () => {
       </section>
 
       {/* How we work */}
-      <section className="border-t border-[#27272A] py-24 md:py-32">
+      <section className="border-t border-line py-24 md:py-32">
         <div className="mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
           <motion.div
             className="mb-16"
@@ -263,10 +263,10 @@ export const AgencyContent = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
           >
             <span className="section-label">How We Work</span>
-            <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
               Five stages. No surprises.
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#A1A1AA]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
               A process tight enough to keep momentum, open enough that you always
               know where things stand.
             </p>
@@ -285,21 +285,21 @@ export const AgencyContent = () => {
                 <motion.div
                   key={stage.title}
                   variants={item}
-                  className="group relative flex flex-col rounded-xl border border-[#27272A] bg-[#111111] p-6 transition-all duration-300 hover:border-[#3F3F46] hover:shadow-[0_0_30px_rgba(232,255,71,0.04)]"
+                  className="group relative flex flex-col rounded-xl border border-line bg-surface p-6 transition-all duration-300 hover:border-line-strong hover:shadow-[0_0_30px_rgba(255,122,47,0.04)]"
                 >
                   <div className="mb-5 flex items-center justify-between">
-                    <span className="text-sm font-bold tracking-tight text-[#E8FF47]">
+                    <span className="text-sm font-semibold tracking-tight text-accent">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <Icon
                       size={18}
-                      className="text-[#52525B] transition-colors duration-300 group-hover:text-[#E8FF47]"
+                      className="text-dim transition-colors duration-300 group-hover:text-accent"
                     />
                   </div>
                   <h3 className="mb-2 text-base font-semibold text-white">
                     {stage.title}
                   </h3>
-                  <p className="text-sm leading-relaxed text-[#A1A1AA]">
+                  <p className="text-sm leading-relaxed text-muted">
                     {stage.description}
                   </p>
                 </motion.div>
@@ -312,7 +312,7 @@ export const AgencyContent = () => {
       {/* Client work */}
       <section
         id="client-work"
-        className="scroll-mt-24 border-t border-[#27272A] py-24 md:py-32"
+        className="scroll-mt-24 border-t border-line py-24 md:py-32"
       >
         <div className="mx-auto max-w-[1280px] px-6 md:px-12 lg:px-20">
           <motion.div
@@ -323,10 +323,10 @@ export const AgencyContent = () => {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
           >
             <span className="section-label">Client Work</span>
-            <h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">
+            <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">
               Built for clients. Shipped for real.
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#A1A1AA]">
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">
               A growing portfolio of products we&apos;ve designed and delivered.
             </p>
           </motion.div>
@@ -345,11 +345,11 @@ export const AgencyContent = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 variants={item}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#27272A] bg-[#111111] transition-all duration-300 hover:border-[#E8FF47]/30 hover:shadow-[0_0_40px_rgba(232,255,71,0.06)]"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-all duration-300 hover:border-accent/30 hover:shadow-[0_0_40px_rgba(255,122,47,0.06)]"
               >
                 {/* Thumbnail — project logo on a clean plate, monogram fallback */}
                 {project.logo ? (
-                  <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-[#27272A]">
+                  <div className="relative flex h-44 items-center justify-center overflow-hidden border-b border-line">
                     <img
                       src={project.logo}
                       alt={`${project.name} logo`}
@@ -358,13 +358,13 @@ export const AgencyContent = () => {
                   </div>
                 ) : (
                   <div
-                    className="relative flex h-44 items-center justify-center overflow-hidden border-b border-[#27272A]"
+                    className="relative flex h-44 items-center justify-center overflow-hidden border-b border-line"
                     style={{ background: project.accent }}
                   >
                     <div className="grid-pattern absolute inset-0 opacity-40" />
                     <span
-                      className="relative text-5xl font-bold tracking-tight text-white"
-                      style={{ fontFamily: 'var(--font-syne-src), sans-serif' }}
+                      className="relative text-5xl font-semibold tracking-tight text-white"
+                      style={{ fontFamily: 'var(--font-geist-src), sans-serif' }}
                     >
                       {project.initials}
                     </span>
@@ -375,22 +375,22 @@ export const AgencyContent = () => {
                 <div className="flex flex-1 flex-col p-6">
                   <div className="mb-3 flex items-center gap-2">
                     <span className={`h-2 w-2 rounded-full ${statusColor[project.status]}`} />
-                    <span className="text-xs font-medium text-[#A1A1AA]">
+                    <span className="text-xs font-medium text-muted">
                       {project.status}
                     </span>
                   </div>
-                  <h3 className="mb-1 text-xl font-bold text-white">
+                  <h3 className="mb-1 text-xl font-semibold text-white">
                     {project.name}
                   </h3>
-                  <p className="mb-3 text-sm font-medium text-[#E8FF47]">
+                  <p className="mb-3 text-sm font-medium text-accent">
                     {project.category}
                   </p>
-                  <p className="mb-6 text-sm leading-relaxed text-[#A1A1AA]">
+                  <p className="mb-6 text-sm leading-relaxed text-muted">
                     {project.description}
                   </p>
                   <div className="mt-auto flex items-center justify-between">
-                    <span className="text-xs text-[#A1A1AA]">{project.display}</span>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-all duration-200 group-hover:gap-2.5 group-hover:text-[#E8FF47]">
+                    <span className="text-xs text-muted">{project.display}</span>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-all duration-200 group-hover:gap-2.5 group-hover:text-accent">
                       Visit
                       <ArrowUpRight size={14} />
                     </span>
@@ -398,20 +398,20 @@ export const AgencyContent = () => {
                 </div>
 
                 {/* Hover glow */}
-                <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-[#E8FF47]/5 opacity-0 blur-[60px] transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -right-20 -top-20 h-40 w-40 rounded-full bg-accent/5 opacity-0 blur-[60px] transition-opacity duration-500 group-hover:opacity-100" />
               </motion.a>
             ))}
 
             {/* Placeholder — signals the grid is built to grow */}
             <motion.div
               variants={item}
-              className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-[#27272A] bg-transparent p-6 text-center"
+              className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-dashed border-line bg-transparent p-6 text-center"
             >
-              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-[#27272A] bg-[#111111]">
-                <Plus size={20} className="text-[#52525B]" />
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-line bg-surface">
+                <Plus size={20} className="text-dim" />
               </div>
               <p className="text-sm font-medium text-white">More, in the works</p>
-              <p className="mt-1 max-w-[14rem] text-xs leading-relaxed text-[#A1A1AA]">
+              <p className="mt-1 max-w-[14rem] text-xs leading-relaxed text-muted">
                 New client projects land here as we design and ship them.
               </p>
             </motion.div>
@@ -420,7 +420,7 @@ export const AgencyContent = () => {
       </section>
 
       {/* CTA */}
-      <section className="border-t border-[#27272A] py-24 md:py-32">
+      <section className="border-t border-line py-24 md:py-32">
         <motion.div
           className="mx-auto max-w-[1280px] px-6 text-center md:px-12 lg:px-20"
           initial={{ opacity: 0, y: 30 }}
@@ -428,16 +428,16 @@ export const AgencyContent = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
         >
-          <h2 className="mb-6 text-3xl font-bold tracking-tight text-white md:text-5xl">
+          <h2 className="mb-6 text-3xl font-semibold tracking-tight text-white md:text-5xl">
             Got something to build?
           </h2>
-          <p className="mx-auto mb-10 max-w-lg text-base leading-relaxed text-[#A1A1AA]">
+          <p className="mx-auto mb-10 max-w-lg text-base leading-relaxed text-muted">
             Tell us what you&apos;re working on. We&apos;ll tell you how we&apos;d
             build it — and what it takes to get there.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#E8FF47] px-8 py-4 text-sm font-semibold text-[#0A0A0A] transition-all duration-200 hover:bg-[#d4eb3a] hover:shadow-[0_0_30px_rgba(232,255,71,0.25)]"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-sm font-semibold text-bg transition-all duration-200 hover:bg-accent-hover hover:shadow-[0_0_30px_rgba(255,122,47,0.25)]"
           >
             Work With Us
             <ArrowRight size={14} />
