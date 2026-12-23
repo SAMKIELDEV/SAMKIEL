@@ -44,23 +44,56 @@ export const ButtonLink = ({ href, children, variant = 'primary', className, ext
   )
 }
 
-/** Heading (+ optional intro) at the top of a section. */
+/**
+ * Ends a sentence on the orange full stop that drops in the first time it is seen
+ * (LandOnView with the `.land-stop` rules in app/home.css). The dot stays real text, so
+ * the sentence reads as before, and it keeps its last word so it never wraps alone.
+ */
+export const LandingStop = ({ text }: { text: string }) => {
+  if (!text.endsWith('.')) return <>{text}</>
+  const body = text.slice(0, -1)
+  const cut = body.lastIndexOf(' ') + 1
+  return (
+    <>
+      {body.slice(0, cut)}
+      <span className="whitespace-nowrap">
+        {body.slice(cut)}
+        <span className="land-stop text-accent">.</span>
+      </span>
+    </>
+  )
+}
+
+/**
+ * Heading (+ optional intro) at the top of a section. With `land`, a plain-string title's
+ * full stop lands once in view: kept to the home page's main headings so it stays special.
+ */
 export const SectionHeader = ({
   title,
   intro,
   className,
   as: Tag = 'h2',
+  land = false,
 }: {
   title: ReactNode
   intro?: ReactNode
   className?: string
   as?: 'h1' | 'h2'
-}) => (
-  <div className={cn('max-w-3xl', className)}>
-    <Tag className="text-[36px] leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-[64px]">{title}</Tag>
-    {intro && <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">{intro}</p>}
-  </div>
-)
+  land?: boolean
+}) => {
+  const landing = land && typeof title === 'string'
+  return (
+    <div className={cn('max-w-3xl', className)}>
+      <Tag
+        {...(landing && { 'data-land': '' })}
+        className="text-[36px] leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-[64px]"
+      >
+        {landing ? <LandingStop text={title} /> : title}
+      </Tag>
+      {intro && <p className="mt-5 max-w-xl text-base leading-relaxed text-muted md:text-lg">{intro}</p>}
+    </div>
+  )
+}
 
 // The word carries the meaning; the dot is a hint (hollow while a product is still in testing).
 const statusDot: Record<ProductStatus, string> = {

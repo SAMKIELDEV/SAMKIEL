@@ -1,9 +1,11 @@
 import type { CSSProperties } from 'react'
-import { ButtonLink, Container, PointList, SectionHeader } from '@/components/ui/primitives'
+import { ButtonLink, Container, LandingStop, PointList, SectionHeader } from '@/components/ui/primitives'
+import { LandOnView } from '@/components/motion/LandOnView'
 import { RiseWords } from '@/components/motion/RiseWords'
 import { ProductFeature } from '@/components/products/ProductFeature'
 import { ProductIndex } from '@/components/products/ProductIndex'
 import { products } from '@/lib/site'
+import './home.css'
 
 const principles = [
   { title: 'Start with a real problem.', body: 'Every product and every client build begins with something someone actually needs fixed.' },
@@ -47,7 +49,7 @@ export default function Home() {
       <section id="products" className="pt-16 md:pt-24">
         <Container>
           <div className="flex flex-col justify-between gap-6 pb-12 md:flex-row md:items-end md:pb-16">
-            <SectionHeader title="What we're building." />
+            <SectionHeader land title="What we're building." />
             <p className="max-w-sm text-[15px] leading-relaxed text-muted">
               Products we design, own and run ourselves. Each has its own home, and they all share one SAMKIEL ID.
             </p>
@@ -63,6 +65,7 @@ export default function Home() {
       <section id="about" className="py-20 md:py-32">
         <Container>
           <SectionHeader
+            land
             title="Small studio. High standard."
             intro="SAMKIEL is a small, fully remote software company. We believe good software is intentional software: built for a real problem, designed to last and shipped with care."
           />
@@ -74,8 +77,8 @@ export default function Home() {
       <section className="pb-24 md:pb-32">
         <Container>
           <div className="grid grid-cols-1 gap-10 rounded-[32px] bg-surface px-6 py-12 sm:px-12 md:px-16 md:py-16 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-16">
-            <h2 className="text-[40px] leading-none tracking-[-0.045em] sm:text-6xl md:text-[72px]">
-              Have something to build? Let&apos;s talk.
+            <h2 data-land="" className="text-[40px] leading-none tracking-[-0.045em] sm:text-6xl md:text-[72px]">
+              <LandingStop text="Have something to build? Let's talk." />
             </h2>
             <div>
               <p className="text-base leading-relaxed text-muted md:text-lg">
@@ -92,6 +95,9 @@ export default function Home() {
           </div>
         </Container>
       </section>
+
+      {/* The three main headings' full stops land once, as each comes fully into view */}
+      <LandOnView />
     </>
   )
 }
