@@ -66,6 +66,27 @@ export const products: Product[] = [
   },
 ]
 
+/**
+ * "What we leave out" on the home page. Each line must stay true for the product its note
+ * names, so check it against the product before changing either. Checked against the Zox
+ * README and billing code, zoxweb's pricing page and the Kiv app (Dec 2026). Never add
+ * streaks (Kiv shows a streak counter) or ads and tracking (this site runs Vercel Analytics).
+ * `spoken` is what screen readers hear in place of the struck phrase.
+ */
+export const leftOut = [
+  { phrase: 'An app to install', spoken: 'No app to install.', note: 'Zox lives in WhatsApp.' },
+  { phrase: 'A subscription', spoken: 'No subscription.', note: 'Zox has a free daily allowance, then credit packs.' },
+  // Packs, not credits: Zox's free daily credits refresh rather than pile up
+  { phrase: 'Credit packs that expire', spoken: 'No credit packs that expire.', note: 'Credits you buy for Zox never do.' },
+  { phrase: 'Paying for a job that failed', spoken: 'No paying for a job that failed.', note: 'If a Zox tool fails, you pay nothing.' },
+  {
+    phrase: 'Reading your PDF before asking',
+    spoken: 'No reading your PDF before asking.',
+    note: 'Send Zox a PDF with no message and it asks what you want first, for free.',
+  },
+  { phrase: 'A feed or followers', spoken: 'No feed or followers.', note: 'Kiv entries stay private.' },
+]
+
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/SAMKIELDEV' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/samkiell/' },

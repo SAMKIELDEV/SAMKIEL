@@ -21,3 +21,52 @@
     animation: stop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
 }
+
+/* ---------- What we leave out (components/sections/LeftOut.tsx) ----------
+   One orange stroke strikes each phrase as its row nears mid-screen, while the phrase
+   dims. Each note fades in while its row enters and is at full strength once the row is
+   fully on screen, so a resting note never sits half faded. The resting state is already
+   struck, so reduced motion, no JS and browsers without scroll timelines keep the meaning
+   without the motion. slice keeps the stroke running through wrapped lines in reading
+   order. */
+
+.lo-phrase {
+  color: var(--dim);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 60%;
+  background-size: 100% 0.075em;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lo-row {
+      view-timeline-name: --lo-row;
+    }
+    /* animation-timeline comes after the shorthand, which would reset it */
+    .lo-phrase {
+      animation: lo-strike linear both;
+      animation-timeline: --lo-row;
+      animation-range: entry 70% cover 45%;
+    }
+    .lo-note {
+      animation: lo-note linear both;
+      animation-timeline: --lo-row;
+      animation-range: entry 10% entry 100%;
+    }
+  }
+}
+
+@keyframes lo-strike {
+  from {
+    background-size: 0 0.075em;
+    color: var(--muted);
+  }
+}
+@keyframes lo-note {
+  from {
+    opacity: 0;
+  }
+}

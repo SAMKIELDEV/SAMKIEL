@@ -4,6 +4,7 @@ import { LandOnView } from '@/components/motion/LandOnView'
 import { RiseWords } from '@/components/motion/RiseWords'
 import { ProductFeature } from '@/components/products/ProductFeature'
 import { ProductIndex } from '@/components/products/ProductIndex'
+import { LeftOut } from '@/components/sections/LeftOut'
 import { products } from '@/lib/site'
 import './home.css'
 
@@ -60,6 +61,9 @@ export default function Home() {
           <p className="border-t border-line pt-6 text-sm text-dim">More from the studio is on the way.</p>
         </Container>
       </section>
+
+      {/* What we leave out: the step from what we make to how we think */}
+      <LeftOut />
 
       {/* About */}
       <section id="about" className="py-20 md:py-32">
