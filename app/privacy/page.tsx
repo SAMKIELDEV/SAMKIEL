@@ -1,12 +1,16 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How SAMKIEL collects, uses and protects your personal information.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-bg text-text">
-      <Navbar />
-      <div className="mx-auto max-w-4xl px-6 py-24 sm:py-32">
+    <div className="text-text">
+      <div className="mx-auto max-w-4xl px-6 py-12 sm:py-20">
         <div className="mb-12">
           <Link 
             href="/"
@@ -124,7 +128,6 @@ export default function PrivacyPolicy() {
           </section>
         </div>
       </div>
-      <Footer />
-    </main>
+    </div>
   );
 }

@@ -4,6 +4,7 @@
 @source "../components/**/*.{ts,tsx}";
 @source "../lib/**/*.{ts,tsx}";
 
+/* Ember. Every text/background pair passes WCAG AA (dim was #6E685F, 3.1–3.5:1; now 4.8–5.5:1). */
 :root {
   --bg: #0F0D0B;
   --surface: #171512;
@@ -12,10 +13,12 @@
   --line-strong: #3D3832;
   --accent: #FF7A2F;
   --accent-hover: #FF9455;
+  --accent-rgb: 255 122 47;
   --text: #F3EEE7;
   --muted: #A39E94;
-  --dim: #6E685F;
+  --dim: #8F887D;
   --white: #FBF8F3;
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -30,58 +33,61 @@
   --color-muted: var(--muted);
   --color-dim: var(--dim);
   --color-white: var(--white);
-  --font-display: var(--font-geist-src);
-  --font-body: var(--font-geist-src);
-  --font-serif: var(--font-serif-src);
+  --font-sans: var(--font-geist-src), system-ui, sans-serif;
+  --font-serif: var(--font-serif-src), Georgia, serif;
 }
 
 @layer base {
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  body {
+    background-color: var(--bg);
+    color: var(--muted);
     font-family: var(--font-geist-src), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
     color: var(--white);
     letter-spacing: -0.03em;
     font-weight: 500;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [id] {
+    scroll-margin-top: 88px;
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--bg);
-  color: var(--muted);
-  font-family: var(--font-geist-src), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-/* Section label badge */
-.section-label {
+/* Small uppercase label above section headings */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
 }
-.section-label::before {
+.eyebrow::before {
   content: '';
   width: 18px;
   height: 1px;
   background: currentColor;
 }
 
-/* Serif accent word inside headings */
+/* The italic serif word inside headings */
 .serif-accent {
   font-family: var(--font-serif-src), Georgia, serif;
   font-style: italic;
@@ -94,61 +100,8 @@ body {
   color: var(--bg);
 }
 
-/* Noise texture overlay */
-.noise-overlay::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Grid pattern */
-.grid-pattern {
-  background-image:
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: 60px 60px;
-}
-
-/* Hero gradient orbs */
-@keyframes float-1 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -30px) scale(1.05); }
-  66% { transform: translate(-20px, 20px) scale(0.95); }
-}
-
-@keyframes float-2 {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(-25px, 15px) scale(0.95); }
-  66% { transform: translate(35px, -25px) scale(1.05); }
-}
-
-/* Sleek Minimal Toast */
-[data-sonner-toast] {
-  background: rgba(17, 17, 17, 0.8) !important;
-  backdrop-filter: blur(12px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  color: var(--white) !important;
-  font-family: var(--font-geist-src), sans-serif !important;
-  border-radius: 100px !important;
-  padding: 12px 24px !important;
-  font-size: 13px !important;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4) !important;
-}
-
-[data-sonner-toast][data-style="success"] {
-  border: 1px solid rgba(255, 122, 47, 0.25) !important;
-}
-
-[data-sonner-toast] [data-icon] {
-  color: var(--accent) !important;
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

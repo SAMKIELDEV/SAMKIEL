@@ -1,77 +1,73 @@
 import { NextResponse } from 'next/server'
 import { resend } from '@/lib/resend'
+import { escapeHtml, parseContact } from '@/lib/contact'
+
+const row = (label: string, value: string) => `
+  <tr>
+    <td style="padding:10px 0;color:#A39E94;font-size:11px;text-transform:uppercase;letter-spacing:.1em;vertical-align:top;width:110px">${label}</td>
+    <td style="padding:10px 0;color:#F3EEE7;font-size:15px;line-height:1.6;white-space:pre-wrap">${escapeHtml(value)}</td>
+  </tr>`
 
 export async function POST(request: Request) {
+  let body: Record<string, unknown>
   try {
-    const { name, email, message } = await request.json()
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+  }
 
-    if (!name || !email || !message) {
-      return NextResponse.json(
-        { error: 'Name, email, and message are required.' },
-        { status: 400 }
-      )
-    }
+  // Honeypot: real visitors never see or fill this field.
+  if (typeof body.website === 'string' && body.website.trim() !== '') {
+    return NextResponse.json({ ok: true })
+  }
 
-    if (!process.env.RESEND_API_KEY) {
-      console.error('RESEND_API_KEY is not set')
-      return NextResponse.json(
-        { error: 'Server configuration error.' },
-        { status: 500 }
-      )
-    }
+  const parsed = parseContact(body)
+  if ('error' in parsed) return NextResponse.json({ error: parsed.error }, { status: 400 })
+  const d = parsed.data
 
-    const { data, error } = await resend.emails.send({
-      from: 'SAMKIEL TECH <hello@samkiel.tech>',
+  if (!process.env.RESEND_API_KEY) {
+    console.error('RESEND_API_KEY is not set')
+    return NextResponse.json({ error: 'The form is unavailable right now. Please email hello@samkiel.tech.' }, { status: 500 })
+  }
+
+  const rows = [
+    row('Name', d.name),
+    row('Email', d.email),
+    row('Topic', d.topic),
+    d.budget ? row('Budget', d.budget) : '',
+    d.timeline ? row('Timeline', d.timeline) : '',
+    row('Message', d.message),
+  ].join('')
+
+  try {
+    const { error } = await resend.emails.send({
+      from: 'SAMKIEL <hello@samkiel.tech>',
       to: ['hello@samkiel.tech', 'ceo@samkiel.dev'],
-      subject: `New project inquiry from ${name}`,
-      replyTo: email,
-      html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; background-color: #0F0D0B; color: #ffffff; padding: 40px; border: 1px solid #2A2622; border-radius: 12px;">
-          <div style="margin-bottom: 30px;">
-            <h2 style="color: #FF7A2F; font-size: 24px; font-weight: 700; margin: 0;">New Contact Form Submission</h2>
-            <p style="color: #A39E94; font-size: 14px; margin-top: 8px;">Received from SAMKIEL contact form.</p>
-          </div>
-          
-          <div style="background-color: #171512; padding: 24px; border-radius: 8px; border-left: 4px solid #FF7A2F;">
-            <div style="margin-bottom: 20px;">
-              <small style="color: #A39E94; text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: 0.1em;">Name</small>
-              <p style="margin: 4px 0 0 0; font-size: 16px; font-weight: 500;">${name}</p>
-            </div>
-            
-            <div style="margin-bottom: 20px;">
-              <small style="color: #A39E94; text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: 0.1em;">Email</small>
-              <p style="margin: 4px 0 0 0; font-size: 16px; font-weight: 500;">${email}</p>
-            </div>
-            
-            <div>
-              <small style="color: #A39E94; text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: 0.1em;">Message</small>
-              <p style="margin: 4px 0 0 0; font-size: 16px; line-height: 1.6; color: #F3EEE7;">${message}</p>
-            </div>
-          </div>
-          
-          <div style="margin-top: 30px; border-top: 1px solid #2A2622; padding-top: 20px; text-align: center;">
-            <p style="color: #6E685F; font-size: 12px;">
-              &copy; ${new Date().getFullYear()} SAMKIEL. All rights reserved.
-            </p>
-          </div>
-        </div>
-      `,
+      replyTo: d.email,
+      subject: `${d.topic}: ${d.name}`.replace(/[\r\n]+/g, ' ').slice(0, 150),
+      text: [
+        `Name: ${d.name}`,
+        `Email: ${d.email}`,
+        `Topic: ${d.topic}`,
+        d.budget && `Budget: ${d.budget}`,
+        d.timeline && `Timeline: ${d.timeline}`,
+        '',
+        d.message,
+      ]
+        .filter((l) => l !== undefined)
+        .join('\n'),
+      html: `<div style="font-family:sans-serif;max-width:600px;margin:0 auto;background:#0F0D0B;padding:32px;border-radius:12px">
+        <h2 style="color:#FF7A2F;font-size:20px;margin:0 0 16px">New message from samkiel.tech</h2>
+        <table style="width:100%;border-collapse:collapse">${rows}</table>
+      </div>`,
     })
-
     if (error) {
-      console.error('Resend Error:', error)
-      return NextResponse.json(
-        { error: 'Failed to send message.' },
-        { status: 500 }
-      )
+      console.error('Resend error:', error)
+      return NextResponse.json({ error: 'Your message did not send. Please try again or email hello@samkiel.tech.' }, { status: 502 })
     }
-
-    return NextResponse.json({ success: true, data })
-  } catch (error) {
-    console.error('Contact API Error:', error)
-    return NextResponse.json(
-      { error: 'Failed to send message.' },
-      { status: 500 }
-    )
+    return NextResponse.json({ ok: true })
+  } catch (err) {
+    console.error('Contact API error:', err)
+    return NextResponse.json({ error: 'Your message did not send. Please try again or email hello@samkiel.tech.' }, { status: 500 })
   }
 }

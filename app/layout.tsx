@@ -1,61 +1,75 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Geist, Instrument_Serif } from 'next/font/google'
-import { Toaster } from 'sonner'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { Navbar } from '@/components/layout/Navbar'
+import { Footer } from '@/components/layout/Footer'
+import { site } from '@/lib/site'
 import './globals.css'
 
 const geist = Geist({
   subsets: ['latin'],
   variable: '--font-geist-src',
+  display: 'swap',
 })
 
 const serif = Instrument_Serif({
   subsets: ['latin'],
   weight: '400',
-  style: ['normal', 'italic'],
+  style: 'italic',
   variable: '--font-serif-src',
+  display: 'swap',
 })
 
 export const metadata: Metadata = {
-  title: 'SAMKIEL — Software With Intention',
-  description:
-    'SAMKIEL Technologies Limited (RC 9540139) — Software with Intention. We build digital products and client solutions from Lagos, Nigeria.',
-  metadataBase: new URL('https://samkiel.tech'),
+  metadataBase: new URL(site.url),
+  title: {
+    default: 'SAMKIEL — Software with intention',
+    template: '%s · SAMKIEL',
+  },
+  description: site.description,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'SAMKIEL — Software With Intention',
-    description:
-      'SAMKIEL is a software company building bespoke client solutions and internally owned products. Agency and Studio, operating remotely from Nigeria.',
-    url: 'https://samkiel.tech',
-    siteName: 'SAMKIEL',
+    title: 'SAMKIEL — Software with intention',
+    description: site.description,
+    url: site.url,
+    siteName: site.name,
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'SAMKIEL — Software With Intention',
-    description:
-      'SAMKIEL is a software company building bespoke client solutions and internally owned products.',
+    card: 'summary',
+    title: 'SAMKIEL — Software with intention',
+    description: site.description,
   },
-  icons: {
-    icon: '/assets/favicon.png',
-  },
+  icons: { icon: '/assets/favicon.png' },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export const viewport: Viewport = {
+  themeColor: '#0F0D0B',
+  colorScheme: 'dark',
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geist.variable} ${serif.variable}`}>
       <body>
-        {children}
-        <Analytics />
-        <SpeedInsights />
-        {process.env.NEXT_PUBLIC_GA_ID && <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />}
-        <Toaster position="bottom-right" theme="dark" richColors />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-bg"
+        >
+          Skip to content
+        </a>
+        <Navbar />
+        <main id="main">{children}</main>
+        <Footer />
+        {/* Vercel serves these scripts only on its own hosting; skip them elsewhere to avoid 404s */}
+        {process.env.VERCEL && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   )
