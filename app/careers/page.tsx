@@ -14,7 +14,6 @@ export default function CareersPage() {
       <Container>
         <SectionHeader
           as="h1"
-          eyebrow="Careers"
           title={
             <>
               Not hiring <span className="serif-accent text-accent">just yet.</span>

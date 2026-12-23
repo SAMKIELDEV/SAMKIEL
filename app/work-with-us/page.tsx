@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { ButtonLink, Container, SectionHeader } from '@/components/ui/primitives'
-import { products } from '@/lib/site'
+import { ButtonLink, Container, PointList, SectionHeader } from '@/components/ui/primitives'
+import { RiseWords } from '@/components/motion/RiseWords'
+import { ProductIndex } from '@/components/products/ProductIndex'
 
 export const metadata: Metadata = {
   title: 'Work with us',
@@ -26,27 +26,20 @@ const steps = [
 export default function WorkWithUsPage() {
   return (
     <>
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 left-1/2 h-[460px] w-[860px] max-w-none -translate-x-1/2 rounded-full opacity-60"
-          style={{ background: 'radial-gradient(closest-side, rgb(var(--accent-rgb)/0.16), transparent)' }}
-        />
-        <Container className="relative pb-16 pt-12 sm:pt-16 md:pb-24 md:pt-24">
-          <SectionHeader
-            as="h1"
-            eyebrow="Work with us"
-            title={
-              <>
-                Built with the same care <span className="serif-accent text-accent">as our own products.</span>
-              </>
-            }
-            intro="Alongside the studio, we take on a small number of client builds. You work directly with the person designing and building it, from the first call to launch."
-          />
+      <section>
+        <Container className="pb-16 pt-12 sm:pt-16 md:pb-24 md:pt-24">
+          <div className="max-w-4xl">
+            <h1 className="text-[44px] leading-[0.98] tracking-[-0.045em] sm:text-6xl md:text-[80px]">
+              <RiseWords text="Built with the same care" />{' '}
+              <RiseWords text="as our own products." start={5} className="serif-accent text-accent" />
+            </h1>
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg">
+              Alongside the studio, we take on a small number of client builds. You work directly with the person
+              designing and building it, from the first call to launch.
+            </p>
+          </div>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contact" arrow>
-              Start a project
-            </ButtonLink>
+            <ButtonLink href="/contact">Start a project</ButtonLink>
             <ButtonLink href="#how" variant="secondary">
               How it works
             </ButtonLink>
@@ -56,32 +49,18 @@ export default function WorkWithUsPage() {
 
       <section className="border-t border-line py-20 md:py-28">
         <Container>
-          <SectionHeader eyebrow="What we take on" title="Three kinds of work." />
-          <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {offers.map((o) => (
-              <li key={o.title} className="rounded-2xl border border-line bg-surface p-6">
-                <h3 className="text-xl">{o.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{o.body}</p>
-              </li>
-            ))}
-          </ul>
+          <SectionHeader title="Three kinds of work." />
+          <PointList items={offers} className="mt-12 md:mt-16" />
         </Container>
       </section>
 
       <section id="how" className="border-t border-line py-20 md:py-28">
         <Container>
-          <SectionHeader
-            eyebrow="How it works"
-            title={
-              <>
-                Four steps. <span className="serif-accent text-accent">No surprises.</span>
-              </>
-            }
-          />
+          <SectionHeader title="Four steps. No surprises." />
           <ol className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <li key={s.title} className="bg-bg p-6">
-                <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-sm tabular-nums text-accent">Step {i + 1}</span>
                 <h3 className="mt-6 text-xl">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{s.body}</p>
               </li>
@@ -93,43 +72,21 @@ export default function WorkWithUsPage() {
       <section className="border-t border-line py-20 md:py-28">
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeader
-            eyebrow="Proof"
-            title={
-              <>
-                See what we <span className="serif-accent text-accent">run ourselves.</span>
-              </>
-            }
+            title="See what we run ourselves."
             intro="The best look at how we build is the software we operate every day."
           />
-          <ul className="space-y-3 self-end">
-            {products.map((p) => (
-              <li key={p.slug}>
-                <Link
-                  href={`/${p.slug}`}
-                  className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-line-strong"
-                >
-                  <span>
-                    <span className="block text-lg text-white">{p.name}</span>
-                    <span className="block text-sm text-muted">{p.oneLiner}</span>
-                  </span>
-                  <span aria-hidden className="text-accent">→</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ProductIndex className="self-end" />
         </Container>
       </section>
 
       <section className="border-t border-line py-20 md:py-28">
         <Container className="text-center">
-          <h2 className="mx-auto max-w-2xl text-[32px] leading-[1.08] sm:text-5xl">
-            Tell us what you&apos;re <span className="serif-accent text-accent">building.</span>
+          <h2 className="mx-auto max-w-2xl text-[36px] leading-[1.04] tracking-[-0.04em] sm:text-5xl md:text-[56px]">
+            Tell us what you&apos;re building.
           </h2>
           <p className="mx-auto mt-5 max-w-md text-muted">Share the problem and a rough budget. We&apos;ll say honestly whether we&apos;re the right fit.</p>
           <div className="mt-9 flex justify-center">
-            <ButtonLink href="/contact" arrow>
-              Start a project
-            </ButtonLink>
+            <ButtonLink href="/contact">Start a project</ButtonLink>
           </div>
         </Container>
       </section>

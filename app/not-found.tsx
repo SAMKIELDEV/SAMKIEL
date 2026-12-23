@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <section className="py-20 md:py-32">
       <Container className="text-center">
-        <p className="font-mono text-sm text-accent">404</p>
+        <p className="text-sm tabular-nums text-dim">Error 404</p>
         <h1 className="mt-4 text-[40px] leading-[1.05] sm:text-6xl">
           This page <span className="serif-accent text-accent">isn&apos;t here.</span>
         </h1>

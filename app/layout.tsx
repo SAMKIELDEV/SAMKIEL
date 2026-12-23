@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { SmoothScroll } from '@/components/motion/SmoothScroll'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -52,7 +53,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${serif.variable}`}>
+    // suppressHydrationWarning: the inline script below adds the `js` class before React hydrates
+    <html lang="en" className={`${geist.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Lets CSS hold the product demos back until they play. Without scripts they show in full. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
         <a
           href="#main"
@@ -63,6 +69,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <SmoothScroll />
         {/* Vercel serves these scripts only on its own hosting; skip them elsewhere to avoid 404s */}
         {process.env.VERCEL && (
           <>

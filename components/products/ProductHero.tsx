@@ -1,16 +1,12 @@
 import type { ReactNode } from 'react'
 import { ButtonLink, Container, StatusBadge } from '@/components/ui/primitives'
+import { RiseWords } from '@/components/motion/RiseWords'
 import type { Product } from '@/lib/site'
 
-/** Top of a product page: name, status, headline, actions and a visual. */
+/** Top of a product page: name, status, headline, actions and the product at work. */
 export const ProductHero = ({ product, visual, secondary }: { product: Product; visual: ReactNode; secondary: { href: string; label: string } }) => (
-  <section className="relative overflow-hidden">
-    <div
-      aria-hidden
-      className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[860px] max-w-none -translate-x-1/2 rounded-full opacity-60"
-      style={{ background: 'radial-gradient(closest-side, rgb(var(--accent-rgb)/0.18), transparent)' }}
-    />
-    <Container className="relative grid grid-cols-1 items-center gap-12 pb-16 pt-12 sm:pt-16 md:pb-24 md:pt-24 lg:grid-cols-2">
+  <section>
+    <Container className="grid grid-cols-1 items-center gap-14 pb-16 pt-12 sm:pt-16 md:pb-24 md:pt-24 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
@@ -20,10 +16,11 @@ export const ProductHero = ({ product, visual, secondary }: { product: Product; 
           </p>
           <StatusBadge status={product.status} />
         </div>
-        <h1 className="mt-8 text-[42px] leading-[1.04] sm:text-6xl md:text-7xl">
-          {product.headline} <span className="serif-accent text-accent">{product.accent}</span>
+        <h1 className="mt-8 text-[46px] leading-[0.98] tracking-[-0.045em] sm:text-6xl md:text-[80px]">
+          <RiseWords text={product.headline} />{' '}
+          <RiseWords text={product.accent} start={product.headline.split(' ').length} className="serif-accent text-accent" />
         </h1>
-        <p className="mt-6 max-w-lg text-base leading-relaxed text-muted md:text-lg">{product.description}</p>
+        <p className="mt-7 max-w-lg text-base leading-relaxed text-muted md:text-lg">{product.description}</p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={product.url} external>
             Open {product.name}
@@ -42,7 +39,7 @@ export const ProductHero = ({ product, visual, secondary }: { product: Product; 
 export const ProductCta = ({ product, line }: { product: Product; line: string }) => (
   <section className="border-t border-line py-20 md:py-28">
     <Container className="text-center">
-      <h2 className="mx-auto max-w-2xl text-[32px] leading-[1.08] sm:text-5xl">{line}</h2>
+      <h2 className="mx-auto max-w-2xl text-[36px] leading-[1.04] tracking-[-0.04em] sm:text-5xl md:text-[56px]">{line}</h2>
       <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
         <ButtonLink href={product.url} external>
           Open {product.name}
