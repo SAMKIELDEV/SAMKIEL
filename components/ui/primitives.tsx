@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import type { ProductStatus } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export const Container = ({ children, className }: { children: ReactNode; className?: string }) => (
@@ -61,9 +62,16 @@ export const SectionHeader = ({
   </div>
 )
 
-export const StatusBadge = ({ status }: { status: 'Beta' | 'Live' }) => (
-  <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-xs text-muted">
-    <span aria-hidden className={cn('h-1.5 w-1.5 rounded-full', status === 'Live' ? 'bg-emerald-400' : 'bg-amber-400')} />
+// The word carries the meaning; the dot is a hint (hollow while a product is still in testing).
+const statusDot: Record<ProductStatus, string> = {
+  'In testing': 'border border-amber-400',
+  Beta: 'bg-amber-400',
+  Live: 'bg-emerald-400',
+}
+
+export const StatusBadge = ({ status }: { status: ProductStatus }) => (
+  <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line px-2.5 py-1 text-xs text-muted">
+    <span aria-hidden className={cn('h-1.5 w-1.5 rounded-full', statusDot[status])} />
     {status}
   </span>
 )

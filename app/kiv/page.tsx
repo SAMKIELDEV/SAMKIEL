@@ -9,12 +9,14 @@ const kiv = products.find((p) => p.slug === 'kiv')!
 export const metadata: Metadata = {
   title: 'Kiv — daily check-in and micro-journaling',
   description:
-    'Kiv is a micro-journaling app by SAMKIEL. One simple prompt a day, short entries and no streaks to break.',
+    'Kiv is a micro-journaling app by SAMKIEL. One simple prompt a day, a quick note of how you feel and short entries.',
   alternates: { canonical: '/kiv' },
 }
 
+// Checked against the Kiv app (kiv/app/app/page.tsx, lib/getPrompt.ts). Kiv shows a streak counter,
+// so this page must never promise "no streaks".
 const features = [
-  { title: 'Daily check-ins', body: 'A simple prompt each day to reflect on how you feel. No pressure, and no streaks to break.' },
+  { title: 'Daily check-ins', body: 'Choose how you feel, then answer one simple prompt. Kiv picks a question for you each day.' },
   { title: 'Micro-journaling', body: 'Short entries with no word counts or templates. Just you and your thoughts.' },
   { title: 'One account', body: 'Sign in with your SAMKIEL ID, the same account that works across every SAMKIEL product.' },
 ]

@@ -17,10 +17,13 @@ export const nav = [
   { label: 'Work with us', href: '/work-with-us' },
 ]
 
+/** In testing: not launched yet. Beta: open to sign up, still changing. */
+export type ProductStatus = 'In testing' | 'Beta' | 'Live'
+
 export interface Product {
   slug: 'zox' | 'kiv'
   name: string
-  status: 'Beta' | 'Live'
+  status: ProductStatus
   host: string
   url: string
   logo: string
@@ -35,7 +38,8 @@ export const products: Product[] = [
   {
     slug: 'zox',
     name: 'Zox',
-    status: 'Beta',
+    // Still in testing: not yet submitted to Meta (docs/strategy.md)
+    status: 'In testing',
     host: 'zox.samkiel.tech',
     url: 'https://zox.samkiel.tech',
     logo: '/assets/zox-icon.svg',
@@ -57,7 +61,8 @@ export const products: Product[] = [
     headline: 'Your daily check-in.',
     accent: 'Simplified.',
     description: 'A micro-journaling app for people who want a simple, intentional way to reflect each day.',
-    points: ['One simple prompt a day, no streaks to break', 'Short entries, no word counts or templates', 'Sign in with your SAMKIEL ID'],
+    // Kiv shows a streak counter, so never claim "no streaks" here
+    points: ['One simple prompt a day, plus how you feel', 'Short entries, no word counts or templates', 'Sign in with your SAMKIEL ID'],
   },
 ]
 
