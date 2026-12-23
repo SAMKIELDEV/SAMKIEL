@@ -8,6 +8,8 @@ type Status = { kind: 'idle' | 'sending' } | { kind: 'sent' } | { kind: 'error';
 const field =
   'w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-base text-white placeholder:text-dim transition-colors focus:border-accent focus:outline-none'
 const label = 'mb-2 block text-sm font-medium text-text'
+// Shown only as the page's #target, after a post made without scripts
+const outcome = 'hidden scroll-mt-28 rounded-xl border px-4 py-3 text-sm target:block focus:outline-none'
 
 export const ContactForm = () => {
   const [topic, setTopic] = useState<string>(topics[0])
@@ -37,7 +39,15 @@ export const ContactForm = () => {
   const isProject = topic === topics[0]
 
   return (
-    <form onSubmit={onSubmit} noValidate={false} className="space-y-5">
+    // Without scripts the browser posts the fields itself and comes back to #sent or #not-sent
+    <form method="post" action="/api/contact" onSubmit={onSubmit} className="space-y-5">
+      <p id="sent" tabIndex={-1} className={`${outcome} border-line-strong text-text`}>
+        Thanks, your message is in. We&apos;ll reply by email.
+      </p>
+      <p id="not-sent" tabIndex={-1} className={`${outcome} border-accent text-accent`}>
+        Your message did not send. Please try again or email hello@samkiel.tech.
+      </p>
+
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={label}>Name</label>
