@@ -5,6 +5,7 @@ import { RiseWords } from '@/components/motion/RiseWords'
 import { ProductFeature } from '@/components/products/ProductFeature'
 import { ProductIndex } from '@/components/products/ProductIndex'
 import { LeftOut } from '@/components/sections/LeftOut'
+import { MessagePath } from '@/components/sections/MessagePath'
 import { products } from '@/lib/site'
 import './home.css'
 
@@ -74,6 +75,8 @@ export default function Home() {
             intro="SAMKIEL is a small, fully remote software company. We believe good software is intentional software: built for a real problem, designed to last and shipped with care."
           />
           <PointList items={principles} className="mt-12 md:mt-16" />
+          {/* The proof for "Build it to last" and "Keep running it" */}
+          <MessagePath />
         </Container>
       </section>
 
@@ -100,7 +103,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* The three main headings' full stops land once, as each comes fully into view */}
+      {/* The three main headings' full stops and the message path play once, as each comes fully into view */}
       <LandOnView />
     </>
   )

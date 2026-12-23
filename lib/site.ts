@@ -87,6 +87,31 @@ export const leftOut = [
   { phrase: 'A feed or followers', spoken: 'No feed or followers.', note: 'Kiv entries stay private.' },
 ]
 
+/**
+ * "One message, start to finish" on the home page: what Zox does with a message you send
+ * it, in the order its code does it. Checked against zox/zox (Dec 2026): the webhook's
+ * signature check (webhook/routes.ts), one queue per sender (queue/worker.ts), the read
+ * receipt, credit check, quoted reply and failure path (orchestrator/messageOrchestrator.ts)
+ * and the alert redactor. Re-check whenever that pipeline changes. Name no vendors,
+ * endpoints, limits or timings: the founder signs off the wording.
+ */
+export const messagePath: { label: string; body: string; branch?: { label: string; body: string } }[] = [
+  { label: 'Verified', body: 'Only real WhatsApp messages get in.' },
+  { label: 'In order', body: 'Your messages are answered in the order you sent them.' },
+  { label: 'Seen', body: 'Your message gets blue ticks as soon as Zox picks it up.' },
+  {
+    // Account commands and the PDF question are free, so they come before this check
+    label: 'Credits first',
+    body: 'Your balance is checked before any paid work starts.',
+    // The failure path, between the check and the answer
+    branch: {
+      label: 'If a tool fails',
+      body: 'Zox tells you plainly, it costs you nothing, and the alert we get never includes your message.',
+    },
+  },
+  { label: 'Answered', body: 'The reply quotes the exact message it answers.' },
+]
+
 export const socials = [
   { label: 'GitHub', href: 'https://github.com/SAMKIELDEV' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/samkiell/' },
