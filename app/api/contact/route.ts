@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { resend } from '@/lib/resend'
+import { getResend } from '@/lib/resend'
 import { escapeHtml, parseContact } from '@/lib/contact'
 
 const row = (label: string, value: string) => `
@@ -8,26 +8,59 @@ const row = (label: string, value: string) => `
     <td style="padding:10px 0;color:#F3EEE7;font-size:15px;line-height:1.6;white-space:pre-wrap">${escapeHtml(value)}</td>
   </tr>`
 
+const isFormPost = (request: Request) =>
+  /^(application\/x-www-form-urlencoded|multipart\/form-data)/i.test(request.headers.get('content-type') ?? '')
+
+// A browser that sends an Origin from another site is a cross-site post. A missing or
+// "null" Origin (some privacy settings) is let through, as the JSON path always has been.
+const fromAnotherSite = (request: Request) => {
+  const origin = request.headers.get('origin')
+  if (!origin || origin === 'null') return false
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host'))?.split(',')[0].trim()
+  try {
+    return new URL(origin).host !== host
+  } catch {
+    return true
+  }
+}
+
+/** 303 so the browser follows with a GET. The fragment never reaches a server or a log. */
+const back = (outcome: 'sent' | 'not-sent') =>
+  new Response(null, { status: 303, headers: { Location: `/contact#${outcome}` } })
+
+/**
+ * The contact page's form posts here with scripts (JSON, answered in JSON) and without
+ * them (form fields, answered with a redirect back to the page, where #sent or #not-sent
+ * shows the outcome). The redirect keeps what was typed out of URLs and lets a refresh
+ * never send twice.
+ */
 export async function POST(request: Request) {
+  const form = isFormPost(request)
+  const fail = (error: string, status: number) =>
+    form ? back('not-sent') : NextResponse.json({ error }, { status })
+
+  if (form && fromAnotherSite(request)) return new Response('Forbidden', { status: 403 })
+
   let body: Record<string, unknown>
   try {
-    body = await request.json()
+    body = form ? Object.fromEntries(await request.formData()) : await request.json()
   } catch {
-    return NextResponse.json({ error: 'Invalid request.' }, { status: 400 })
+    return fail('Invalid request.', 400)
   }
 
   // Honeypot: real visitors never see or fill this field.
   if (typeof body.website === 'string' && body.website.trim() !== '') {
-    return NextResponse.json({ ok: true })
+    return form ? back('sent') : NextResponse.json({ ok: true })
   }
 
   const parsed = parseContact(body)
-  if ('error' in parsed) return NextResponse.json({ error: parsed.error }, { status: 400 })
+  if ('error' in parsed) return fail(parsed.error, 400)
   const d = parsed.data
 
-  if (!process.env.RESEND_API_KEY) {
+  const resend = getResend()
+  if (!resend) {
     console.error('RESEND_API_KEY is not set')
-    return NextResponse.json({ error: 'The form is unavailable right now. Please email hello@samkiel.tech.' }, { status: 500 })
+    return fail('The form is unavailable right now. Please email hello@samkiel.tech.', 500)
   }
 
   const rows = [
@@ -63,11 +96,11 @@ export async function POST(request: Request) {
     })
     if (error) {
       console.error('Resend error:', error)
-      return NextResponse.json({ error: 'Your message did not send. Please try again or email hello@samkiel.tech.' }, { status: 502 })
+      return fail('Your message did not send. Please try again or email hello@samkiel.tech.', 502)
     }
-    return NextResponse.json({ ok: true })
+    return form ? back('sent') : NextResponse.json({ ok: true })
   } catch (err) {
     console.error('Contact API error:', err)
-    return NextResponse.json({ error: 'Your message did not send. Please try again or email hello@samkiel.tech.' }, { status: 500 })
+    return fail('Your message did not send. Please try again or email hello@samkiel.tech.', 500)
   }
 }

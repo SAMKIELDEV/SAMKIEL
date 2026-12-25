@@ -75,7 +75,7 @@ export const AgencyFeature = ({ project }: { project: AgencyProject }) => (
         <ButtonLink href={project.url} external>
           Visit {project.name}
         </ButtonLink>
-        <ButtonLink href="/work-with-us" variant="secondary" arrow>
+        <ButtonLink href="/work-with-us" variant="secondary">
           Build with the Agency
         </ButtonLink>
       </div>

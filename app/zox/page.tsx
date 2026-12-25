@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { Container, SectionHeader } from '@/components/ui/primitives'
+import { Container, PointList, SectionHeader } from '@/components/ui/primitives'
 import { ProductCta, ProductHero } from '@/components/products/ProductHero'
-import { ZoxChat } from '@/components/ui/ZoxChat'
+import { ZoxDemo } from '@/components/demos/ZoxDemo'
 import { products } from '@/lib/site'
 
 const zox = products.find((p) => p.slug === 'zox')!
@@ -25,41 +25,21 @@ const jobs = [
 export default function ZoxPage() {
   return (
     <>
-      <ProductHero product={zox} visual={<ZoxChat />} secondary={{ href: '#pricing', label: 'How pricing works' }} />
+      <ProductHero product={zox} visual={<ZoxDemo />} secondary={{ href: '#pricing', label: 'How pricing works' }} />
 
       <section className="border-t border-line py-20 md:py-28">
         <Container>
           <SectionHeader
-            eyebrow="What it does"
-            title={
-              <>
-                Five jobs. <span className="serif-accent text-accent">One chat.</span>
-              </>
-            }
+            title="Five jobs. One chat."
             intro="It all happens in the same WhatsApp conversation, so you never switch apps."
           />
-          <ol className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {jobs.map((j, i) => (
-              <li key={j.title} className="rounded-2xl border border-line bg-surface p-6">
-                <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
-                <h3 className="mt-6 text-xl">{j.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{j.body}</p>
-              </li>
-            ))}
-          </ol>
+          <PointList items={jobs} className="mt-12 md:mt-16" />
         </Container>
       </section>
 
       <section id="pricing" className="border-t border-line py-20 md:py-28">
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
-          <SectionHeader
-            eyebrow="Pricing"
-            title={
-              <>
-                Free to <span className="serif-accent text-accent">start.</span>
-              </>
-            }
-          />
+          <SectionHeader title="Free to start." />
           <div className="space-y-5 text-base leading-relaxed text-muted md:text-lg">
             <p>
               Everyone gets a daily allowance that resets every 24 hours. No subscription and no card to

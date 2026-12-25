@@ -17,7 +17,6 @@ export default function ContactPage() {
         <div>
           <SectionHeader
             as="h1"
-            eyebrow="Contact"
             title={
               <>
                 Start a <span className="serif-accent text-accent">project.</span>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo } from '@/components/brand/Logo'
+import { MusicCredit } from '@/components/sound/MusicCredit'
 import { Container } from '@/components/ui/primitives'
 import { site, socials } from '@/lib/site'
 
@@ -59,7 +60,7 @@ export const Footer = () => (
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-20">
           {columns.map((col) => (
             <div key={col.title}>
-              <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-dim">{col.title}</h2>
+              <h2 className="text-sm font-normal tracking-normal text-dim">{col.title}</h2>
               <ul className="mt-3">
                 {col.links.map((l) => (
                   <li key={l.href}>
@@ -76,7 +77,7 @@ export const Footer = () => (
 
       <div className="mt-14 flex flex-col gap-6 border-t border-line pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-dim">
-          © {new Date().getFullYear()} {site.legalName} · {site.rc}
+          © {new Date().getFullYear()} {site.legalName}, {site.rc}
         </p>
         <ul className="flex flex-wrap gap-x-5 gap-y-1">
           <li>
@@ -93,6 +94,7 @@ export const Footer = () => (
           ))}
         </ul>
       </div>
+      <MusicCredit />
     </Container>
   </footer>
 )

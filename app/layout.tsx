@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { SmoothScroll } from '@/components/motion/SmoothScroll'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -50,9 +51,21 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 }
 
+// Runs before the first paint. `js` lets CSS hold the product demos back until they play.
+// `sound-on` paints the Sound switch in the visitor's state: on, unless they turned it off
+// before or the browser asks to save data (components/sound/store.ts reads it from here).
+const headScript =
+  "(function(d){d.classList.add('js');try{var s=localStorage.getItem('samkiel:sound'),c=navigator.connection;" +
+  "if(s==='on'||(s!=='off'&&!(c&&c.saveData)))d.classList.add('sound-on')}catch(e){}})(document.documentElement)"
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${serif.variable}`}>
+    // suppressHydrationWarning: the inline script below adds classes before React hydrates
+    <html lang="en" className={`${geist.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Without scripts the demos show in full and the Sound switch stays hidden. */}
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
+      </head>
       <body>
         <a
           href="#main"
@@ -63,6 +76,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
+        <SmoothScroll />
         {/* Vercel serves these scripts only on its own hosting; skip them elsewhere to avoid 404s */}
         {process.env.VERCEL && (
           <>

@@ -1,0 +1,332 @@
+/* Home page only. Imported by app/page.tsx, so inlineCss puts it in / and nowhere else. */
+
+/* ---------- Full stops that land once (components/motion/LandOnView.tsx) ----------
+   Server markup has data-land="". LandOnView marks each element "armed" while it waits
+   and adds data-landed the first time it is fully in view, which plays the hero's own
+   stop-in. If scripts never run, the dots appear after 5 s. Reduced motion: the dots are
+   simply there. */
+
+.land-stop {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-land='']:not([data-landed]) .land-stop {
+    animation: show-late 0.4s 5s both;
+  }
+  [data-land='armed']:not([data-landed]) .land-stop {
+    opacity: 0;
+  }
+  [data-landed] .land-stop {
+    animation: stop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
+
+/* ---------- What we leave out (components/sections/LeftOut.tsx) ----------
+   One orange stroke strikes each phrase as its row nears mid-screen, while the phrase
+   dims. Each note fades in while its row enters and is at full strength once the row is
+   fully on screen, so a resting note never sits half faded. The resting state is already
+   struck, so reduced motion, no JS and browsers without scroll timelines keep the meaning
+   without the motion. slice keeps the stroke running through wrapped lines in reading
+   order. */
+
+.lo-phrase {
+  color: var(--dim);
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 60%;
+  background-size: 100% 0.075em;
+  -webkit-box-decoration-break: slice;
+  box-decoration-break: slice;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .lo-row {
+      view-timeline-name: --lo-row;
+    }
+    /* animation-timeline comes after the shorthand, which would reset it */
+    .lo-phrase {
+      animation: lo-strike linear both;
+      animation-timeline: --lo-row;
+      animation-range: entry 70% cover 45%;
+    }
+    .lo-note {
+      animation: lo-note linear both;
+      animation-timeline: --lo-row;
+      animation-range: entry 10% entry 100%;
+    }
+  }
+}
+
+@keyframes lo-strike {
+  from {
+    background-size: 0 0.075em;
+    color: var(--muted);
+  }
+}
+@keyframes lo-note {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- One message, start to finish (components/sections/MessagePath.tsx) ----------
+   Each stop owns the stretch of rule to the next stop (.mp-seg), so nothing is measured:
+   a hop moves a box exactly as long as its stretch by 100% of its own length. Stacked, the
+   rule runs down the left; from lg it runs across the top. The plain styles are the
+   finished diagram (rule filled, every stop lit, the dot resting on the last stop), which
+   is what reduced motion and no JS get. In motion, stop i is reached at i x 0.5 s: the dot
+   rests there 0.2 s, then hops on while the fill follows. Only transform and opacity
+   animate. */
+
+.mp {
+  --mp-node: 11px;
+  --mp-to: 0 100%; /* where a hop ends: one stretch down */
+  --mp-from: 1 0; /* the fill's start: none of the stretch */
+}
+.mp-stop {
+  --mp-at: calc(var(--mp-wait, 0s) + var(--i, 0) * 0.5s);
+  position: relative;
+  padding: 0 0 2rem 2.25rem;
+}
+.mp-stop:last-child {
+  padding-bottom: 0;
+}
+.mp-node {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: calc(0.75rem - var(--mp-node) / 2); /* the middle of the label's line */
+  width: var(--mp-node);
+  height: var(--mp-node);
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.mp-node::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.mp-seg {
+  position: absolute;
+  left: calc(var(--mp-node) / 2 - 0.5px);
+  top: 0.75rem;
+  width: 1px;
+  height: 100%;
+  background: var(--line-strong);
+}
+.mp-fill,
+.mp-run {
+  position: absolute;
+  inset: 0;
+}
+.mp-fill {
+  background: var(--accent);
+  transform-origin: top;
+}
+.mp-run {
+  z-index: 2;
+  opacity: 0;
+}
+.mp-run-last {
+  opacity: 1;
+  translate: var(--mp-to);
+}
+.mp-dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 13px;
+  height: 13px;
+  margin: -6.5px 0 0 -6.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgb(var(--accent-rgb) / 0.55);
+}
+
+@media (min-width: 64rem) {
+  .mp {
+    --mp-to: 100% 0;
+    --mp-from: 0 1;
+  }
+  .mp-stop {
+    padding: 2.25rem 1.5rem 0 0;
+  }
+  .mp-node {
+    top: 0;
+  }
+  .mp-seg {
+    left: calc(var(--mp-node) / 2);
+    top: calc(var(--mp-node) / 2 - 0.5px);
+    width: 100%;
+    height: 1px;
+  }
+  .mp-fill {
+    transform-origin: left;
+  }
+  .mp-dot {
+    left: 0;
+    top: 50%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Armed by LandOnView and waiting to be fully seen: the start of the run */
+  .mp[data-land='armed']:not([data-landed]) .mp-fill {
+    scale: var(--mp-from);
+  }
+  .mp[data-land='armed']:not([data-landed]) .mp-node::after,
+  .mp[data-land='armed']:not([data-landed]) .mp-run-last,
+  .mp[data-land='armed']:not([data-landed]) .mp-branch {
+    opacity: 0;
+  }
+  .mp[data-land='armed']:not([data-landed]) .mp-label {
+    opacity: 0.55;
+  }
+
+  /* The run: once fully seen, or after 5 s if scripts never take over */
+  html.js .mp[data-land='']:not([data-landed]) {
+    --mp-wait: 5s;
+  }
+  html.js .mp[data-land=''] .mp-node::after,
+  .mp[data-landed] .mp-node::after {
+    animation: show-late 0.25s var(--mp-at) both;
+  }
+  html.js .mp[data-land=''] .mp-label,
+  .mp[data-landed] .mp-label {
+    animation: mp-label 0.35s ease-out var(--mp-at) both;
+  }
+  html.js .mp[data-land=''] .mp-fill,
+  .mp[data-landed] .mp-fill {
+    animation: mp-fill 0.3s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--mp-at) + 0.2s) both;
+  }
+  html.js .mp[data-land=''] .mp-run:not(.mp-run-last),
+  .mp[data-landed] .mp-run:not(.mp-run-last) {
+    animation: mp-hop 0.7s var(--mp-at);
+  }
+  /* The last hop overshoots and settles, like the hero's full stop, and stays */
+  html.js .mp[data-land=''] .mp-run-last,
+  .mp[data-landed] .mp-run-last {
+    opacity: 0;
+    animation: mp-hop-last 0.8s var(--mp-at) forwards;
+  }
+  html.js .mp[data-land=''] .mp-stop:nth-last-child(2) .mp-fill,
+  .mp[data-landed] .mp-stop:nth-last-child(2) .mp-fill {
+    animation-duration: 0.6s;
+    animation-timing-function: var(--ease-out);
+  }
+  html.js .mp[data-land=''] .mp-branch,
+  .mp[data-landed] .mp-branch {
+    animation: show-late 0.4s calc(var(--mp-at) + 0.3s) both;
+  }
+}
+
+@keyframes mp-label {
+  from {
+    opacity: 0.55;
+  }
+}
+@keyframes mp-fill {
+  from {
+    scale: var(--mp-from);
+  }
+}
+@keyframes mp-hop {
+  0%,
+  28.57% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  71.43%,
+  99.9% {
+    translate: var(--mp-to);
+    opacity: 1;
+  }
+  100% {
+    translate: var(--mp-to);
+    opacity: 0;
+  }
+}
+@keyframes mp-hop-last {
+  0%,
+  25% {
+    translate: 0 0;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  100% {
+    translate: var(--mp-to);
+    opacity: 1;
+  }
+}
+
+/* ---------- Finish the sentence (components/cta/FinishSentence.tsx) ----------
+   The blanks are native selects drawn as underlined words. The full stop is hidden while
+   any blank is empty and lands, with the hero's own stop-in, once all three are chosen.
+   Browsers without :has() just show it. The note under the sentence follows the first
+   choice. All CSS, so it works the same without JavaScript. */
+
+.sentence-blank {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0.62em 0 0;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23FF7A2F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 0.06em center / 0.4em auto;
+  color: var(--white);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.15;
+  cursor: pointer;
+  field-sizing: content;
+}
+.sentence-blank:invalid {
+  color: var(--dim);
+}
+.sentence-blank:hover {
+  border-bottom-color: var(--accent-hover);
+}
+.sentence-blank option {
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: normal;
+}
+
+.cta-stop {
+  display: inline-block;
+  color: var(--accent);
+}
+@supports selector(:has(*)) {
+  .sentence:has(.sentence-blank:invalid) .cta-stop {
+    opacity: 0;
+  }
+}
+
+.sentence-proof > span {
+  display: none;
+}
+.sentence:has([name='kind'] option[value='whatsapp']:checked) [data-for='whatsapp'],
+.sentence:has([name='kind'] option[value='web']:checked) [data-for='web'],
+.sentence:has([name='kind'] option[value='ai']:checked) [data-for='ai'] {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sentence:not(:has(.sentence-blank:invalid)) .cta-stop {
+    animation: stop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .sentence-proof > span {
+    animation: fade-up 0.5s var(--ease-out) both;
+  }
+}

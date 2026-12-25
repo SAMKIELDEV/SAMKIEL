@@ -43,5 +43,41 @@ export function parseContact(body: Record<string, unknown>): { data: ContactPayl
   }
 }
 
+/**
+ * "Finish the sentence" on the home page: "I want to build [kind] for [for], [when]." Its
+ * GET form hands only these fixed values to the contact page
+ * (/contact?kind=whatsapp&for=customers&when=month), never free text or anything personal.
+ * `kind` follows the offers on /work-with-us; `when` maps onto the form's timelines.
+ */
+export const brief = {
+  kind: [
+    { value: 'web', text: 'a web app' },
+    { value: 'ai', text: 'an AI feature' },
+    { value: 'whatsapp', text: 'a WhatsApp product' },
+    { value: 'new', text: 'something new' },
+  ],
+  for: [
+    { value: 'business', text: 'my business' },
+    { value: 'customers', text: 'my customers' },
+    { value: 'team', text: 'my team' },
+  ],
+  when: [
+    { value: 'flexible', text: 'on a flexible timeline', timeline: 'Flexible' },
+    { value: 'month', text: 'within a month', timeline: 'Within a month' },
+    { value: 'quarter', text: 'in 1–3 months', timeline: '1–3 months' },
+    { value: 'later', text: 'in 3 months or more', timeline: '3+ months' },
+  ],
+} as const
+
+/** The finished sentence and its timeline from the contact page's query, if all three parts are known values. */
+export function briefFromSearch(search: string): { message: string; timeline: (typeof timelines)[number] } | undefined {
+  const params = new URLSearchParams(search)
+  const kind = brief.kind.find((o) => o.value === params.get('kind'))
+  const who = brief.for.find((o) => o.value === params.get('for'))
+  const when = brief.when.find((o) => o.value === params.get('when'))
+  if (!kind || !who || !when) return undefined
+  return { message: `I want to build ${kind.text} for ${who.text}, ${when.text}.`, timeline: when.timeline }
+}
+
 export const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')

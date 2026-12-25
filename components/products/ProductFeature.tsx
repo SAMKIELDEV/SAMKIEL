@@ -1,67 +1,51 @@
-import Image from 'next/image'
-import { Check } from 'lucide-react'
 import { ButtonLink, StatusBadge } from '@/components/ui/primitives'
-import { ZoxChat } from '@/components/ui/ZoxChat'
+import { KivDemo } from '@/components/demos/KivDemo'
+import { ZoxDemo } from '@/components/demos/ZoxDemo'
 import type { Product } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
-/** Large product card used on the home page: copy on one side, a visual on the other. */
+/** A product on the home page: what it is on one side, the product at work on the other. */
 export const ProductFeature = ({ product, flip = false }: { product: Product; flip?: boolean }) => (
-  <article className="grid grid-cols-1 overflow-hidden rounded-3xl border border-line bg-surface lg:grid-cols-2">
-    <div className={`flex flex-col p-6 sm:p-8 md:p-12 ${flip ? 'lg:order-2' : ''}`}>
+  <article className="grid grid-cols-1 items-center gap-10 border-t border-line py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
+    <div className={cn('flex flex-col', flip && 'lg:order-2')}>
       <div className="flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element -- tiny static logo */}
         <img src={product.logo} alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
-        <div>
+        <div className="leading-tight">
           <h3 className="text-2xl">{product.name}</h3>
           <p className="text-sm text-dim">{product.host}</p>
         </div>
-        <span className="ml-auto">
+        <span className="ml-auto lg:ml-3">
           <StatusBadge status={product.status} />
         </span>
       </div>
 
-      <p className="mt-8 text-2xl leading-snug text-text md:mt-10 md:text-3xl">
-        {product.headline} <span className="serif-accent text-accent">{product.accent}</span>
+      <p className="mt-8 text-[30px] leading-[1.08] tracking-[-0.035em] text-white md:mt-10 md:text-[44px]">
+        {product.headline} <span className="text-muted">{product.accent}</span>
       </p>
-      <p className="mt-4 max-w-md text-[15px] leading-relaxed text-muted">{product.description}</p>
+      <p className="mt-5 max-w-md text-base leading-relaxed text-muted">{product.description}</p>
 
-      <ul className="mt-7 space-y-3">
+      <ul className="mt-7 space-y-2.5">
         {product.points.map((pt) => (
-          <li key={pt} className="flex items-start gap-3 text-sm text-text">
-            <Check size={16} aria-hidden className="mt-0.5 shrink-0 text-accent" />
+          <li key={pt} className="flex items-start gap-3 text-[15px] text-text">
+            <span aria-hidden className="mt-[0.62em] h-[3px] w-3 shrink-0 rounded-full bg-accent" />
             {pt}
           </li>
         ))}
       </ul>
 
-      <div className="mt-auto flex flex-col gap-3 pt-10 sm:flex-row">
+      <div className="mt-10 flex flex-col gap-3 sm:flex-row">
         <ButtonLink href={product.url} external>
           Open {product.name}
         </ButtonLink>
-        <ButtonLink href={`/${product.slug}`} variant="secondary" arrow>
+        <ButtonLink href={`/${product.slug}`} variant="secondary">
           About {product.name}
         </ButtonLink>
       </div>
     </div>
 
-    <div
-      className={`relative min-h-[300px] border-t border-line bg-surface-2 sm:min-h-[360px] lg:border-t-0 ${
-        flip ? 'lg:order-1 lg:border-r' : 'lg:border-l'
-      }`}
-    >
-      {product.slug === 'kiv' ? (
-        <Image
-          src="/assets/kiv-hero.png"
-          alt="An open Kiv journal with a pen resting on it"
-          fill
-          sizes="(min-width: 1024px) 600px, 100vw"
-          className="object-cover"
-        />
-      ) : (
-        <div className="flex h-full items-center justify-center p-6 sm:p-10">
-          <ZoxChat />
-        </div>
-      )}
+    <div className={cn('flex justify-center rounded-[32px] bg-surface px-4 pb-6 pt-10 sm:px-10 sm:pb-8 sm:pt-14', flip && 'lg:order-1')}>
+      {product.slug === 'kiv' ? <KivDemo /> : <ZoxDemo />}
     </div>
   </article>
 )
