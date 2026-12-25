@@ -264,3 +264,69 @@
     opacity: 1;
   }
 }
+
+/* ---------- Finish the sentence (components/cta/FinishSentence.tsx) ----------
+   The blanks are native selects drawn as underlined words. The full stop is hidden while
+   any blank is empty and lands, with the hero's own stop-in, once all three are chosen.
+   Browsers without :has() just show it. The note under the sentence follows the first
+   choice. All CSS, so it works the same without JavaScript. */
+
+.sentence-blank {
+  -webkit-appearance: none;
+  appearance: none;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0.62em 0 0;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  border-radius: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23FF7A2F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    no-repeat right 0.06em center / 0.4em auto;
+  color: var(--white);
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: 1.15;
+  cursor: pointer;
+  field-sizing: content;
+}
+.sentence-blank:invalid {
+  color: var(--dim);
+}
+.sentence-blank:hover {
+  border-bottom-color: var(--accent-hover);
+}
+.sentence-blank option {
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1rem;
+  letter-spacing: normal;
+}
+
+.cta-stop {
+  display: inline-block;
+  color: var(--accent);
+}
+@supports selector(:has(*)) {
+  .sentence:has(.sentence-blank:invalid) .cta-stop {
+    opacity: 0;
+  }
+}
+
+.sentence-proof > span {
+  display: none;
+}
+.sentence:has([name='kind'] option[value='whatsapp']:checked) [data-for='whatsapp'],
+.sentence:has([name='kind'] option[value='web']:checked) [data-for='web'],
+.sentence:has([name='kind'] option[value='ai']:checked) [data-for='ai'] {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sentence:not(:has(.sentence-blank:invalid)) .cta-stop {
+    animation: stop-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .sentence-proof > span {
+    animation: fade-up 0.5s var(--ease-out) both;
+  }
+}

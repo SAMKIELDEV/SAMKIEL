@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { ButtonLink, Container, LandingStop, PointList, SectionHeader } from '@/components/ui/primitives'
+import { FinishSentence } from '@/components/cta/FinishSentence'
 import { LandOnView } from '@/components/motion/LandOnView'
 import { RiseWords } from '@/components/motion/RiseWords'
 import { ProductFeature } from '@/components/products/ProductFeature'
@@ -87,18 +88,7 @@ export default function Home() {
             <h2 data-land="" className="text-[40px] leading-none tracking-[-0.045em] sm:text-6xl md:text-[72px]">
               <LandingStop text="Have something to build? Let's talk." />
             </h2>
-            <div>
-              <p className="text-base leading-relaxed text-muted md:text-lg">
-                Alongside our own products, we take on a few client builds a year: web apps, AI features and WhatsApp
-                products. You work directly with the person building it.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <ButtonLink href="/contact">Start a project</ButtonLink>
-                <ButtonLink href="/work-with-us" variant="secondary">
-                  How we work
-                </ButtonLink>
-              </div>
-            </div>
+            <FinishSentence />
           </div>
         </Container>
       </section>

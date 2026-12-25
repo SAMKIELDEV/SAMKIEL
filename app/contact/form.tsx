@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
-import { budgets, timelines, topics } from '@/lib/contact'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { briefFromSearch, budgets, timelines, topics } from '@/lib/contact'
 
 type Status = { kind: 'idle' | 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string }
 
@@ -9,11 +9,25 @@ const field =
   'w-full rounded-xl border border-line-strong bg-surface px-4 py-3 text-base text-white placeholder:text-dim transition-colors focus:border-accent focus:outline-none'
 const label = 'mb-2 block text-sm font-medium text-text'
 // Shown only as the page's #target, after a post made without scripts
-const outcome = 'hidden scroll-mt-28 rounded-xl border px-4 py-3 text-sm target:block focus:outline-none'
+const outcome = 'hidden rounded-xl border px-4 py-3 text-sm target:block focus:outline-none'
 
 export const ContactForm = () => {
   const [topic, setTopic] = useState<string>(topics[0])
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
+  const nameRef = useRef<HTMLInputElement>(null)
+  const timelineRef = useRef<HTMLSelectElement>(null)
+  const messageRef = useRef<HTMLTextAreaElement>(null)
+
+  // Arriving from the home page's "Finish the sentence" (/contact?kind=…&for=…&when=…):
+  // start the message with their sentence, set the timeline, and begin at Name. Reading
+  // the URL here, not on the server, keeps this page static.
+  useEffect(() => {
+    const brief = briefFromSearch(window.location.search)
+    if (!brief) return
+    if (timelineRef.current) timelineRef.current.value = brief.timeline
+    if (messageRef.current && !messageRef.current.value) messageRef.current.value = brief.message
+    nameRef.current?.focus()
+  }, [])
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -51,7 +65,7 @@ export const ContactForm = () => {
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className={label}>Name</label>
-          <input id="name" name="name" required autoComplete="name" maxLength={120} className={field} />
+          <input ref={nameRef} id="name" name="name" required autoComplete="name" maxLength={120} className={field} />
         </div>
         <div>
           <label htmlFor="email" className={label}>Email</label>
@@ -80,7 +94,7 @@ export const ContactForm = () => {
           </div>
           <div>
             <label htmlFor="timeline" className={label}>Timeline</label>
-            <select id="timeline" name="timeline" defaultValue={timelines[0]} className={field}>
+            <select ref={timelineRef} id="timeline" name="timeline" defaultValue={timelines[0]} className={field}>
               {timelines.map((t) => (
                 <option key={t}>{t}</option>
               ))}
@@ -94,6 +108,7 @@ export const ContactForm = () => {
           {isProject ? 'What are you building?' : 'Your message'}
         </label>
         <textarea
+          ref={messageRef}
           id="message"
           name="message"
           required

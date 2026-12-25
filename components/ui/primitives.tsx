@@ -17,6 +17,9 @@ const variants: Record<Variant, string> = {
   secondary: 'border border-line-strong text-text hover:border-muted hover:bg-surface',
 }
 
+/** The button look, for a real <button> that sits beside ButtonLinks. */
+export const buttonClass = (variant: Variant = 'primary', className?: string) => cn(base, variants[variant], className)
+
 interface ButtonLinkProps {
   href: string
   children: ReactNode
@@ -27,7 +30,7 @@ interface ButtonLinkProps {
 }
 
 export const ButtonLink = ({ href, children, variant = 'primary', className, external }: ButtonLinkProps) => {
-  const cls = cn(base, variants[variant], className)
+  const cls = buttonClass(variant, className)
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
