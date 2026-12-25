@@ -6,10 +6,17 @@ import { site, socials } from '@/lib/site'
 
 const columns = [
   {
-    title: 'Products',
+    title: 'Studio',
     links: [
       { label: 'Zox', href: '/zox' },
       { label: 'Kiv', href: '/kiv' },
+    ],
+  },
+  {
+    title: 'Agency',
+    links: [
+      { label: 'ELMON', href: 'https://elmon.ng' },
+      { label: 'Agency work', href: '/#agency' },
     ],
   },
   {
@@ -38,7 +45,7 @@ export const Footer = () => (
             <Logo size="lg" />
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            An independent software studio. We build our own products and a few things for clients.
+            An independent software company. Our Studio builds our own products, our Agency builds for clients.
           </p>
           <a
             href={site.whatsappChannel}
@@ -50,7 +57,7 @@ export const Footer = () => (
           </a>
         </div>
 
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:gap-x-20">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4 lg:gap-x-20">
           {columns.map((col) => (
             <div key={col.title}>
               <h2 className="text-sm font-normal tracking-normal text-dim">{col.title}</h2>

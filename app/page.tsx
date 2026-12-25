@@ -3,11 +3,12 @@ import { ButtonLink, Container, LandingStop, PointList, SectionHeader } from '@/
 import { FinishSentence } from '@/components/cta/FinishSentence'
 import { LandOnView } from '@/components/motion/LandOnView'
 import { RiseWords } from '@/components/motion/RiseWords'
+import { AgencyFeature } from '@/components/agency/AgencyFeature'
 import { ProductFeature } from '@/components/products/ProductFeature'
 import { ProductIndex } from '@/components/products/ProductIndex'
 import { LeftOut } from '@/components/sections/LeftOut'
 import { MessagePath } from '@/components/sections/MessagePath'
-import { products } from '@/lib/site'
+import { agencyWork, products } from '@/lib/site'
 import './home.css'
 
 const principles = [
@@ -33,8 +34,8 @@ export default function Home() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 md:mt-14 lg:grid-cols-[1fr_auto] lg:items-end">
             <p className="max-w-2xl text-lg leading-relaxed text-muted md:text-xl">
-              SAMKIEL designs, builds and runs its own products. We also take on a small number of client builds, made
-              with the same care.
+              SAMKIEL has two arms. Our Studio designs, builds and runs its own products. Our Agency builds software
+              for clients, with the same care.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/#products">Explore our products</ButtonLink>
@@ -45,6 +46,23 @@ export default function Home() {
           </div>
 
           <ProductIndex draw delay={650} className="mt-16 md:mt-24" />
+        </Container>
+      </section>
+
+      {/* Agency work: client builds, kept separate from the Studio products below */}
+      <section id="agency" className="border-t border-line py-20 md:py-28">
+        <Container>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeader land title="Built for clients." />
+            <p className="max-w-sm text-[15px] leading-relaxed text-muted">
+              Software we design and build for other organisations, then support in production.
+            </p>
+          </div>
+          <div className="mt-12 space-y-4 md:mt-14">
+            {agencyWork.map((project) => (
+              <AgencyFeature key={project.slug} project={project} />
+            ))}
+          </div>
         </Container>
       </section>
 
@@ -72,8 +90,8 @@ export default function Home() {
         <Container>
           <SectionHeader
             land
-            title="Small studio. High standard."
-            intro="SAMKIEL is a small, fully remote software company. We believe good software is intentional software: built for a real problem, designed to last and shipped with care."
+            title="Small company. High standard."
+            intro="SAMKIEL Technologies Limited is a small, fully remote software company with an Agency for client work and a Studio for our own products. We believe good software is intentional software: built for a real problem, designed to last and shipped with care."
           />
           <PointList items={principles} className="mt-12 md:mt-16" />
           {/* The proof for "Build it to last" and "Keep running it" */}

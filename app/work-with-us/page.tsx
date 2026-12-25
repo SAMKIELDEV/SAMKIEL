@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { ButtonLink, Container, PointList, SectionHeader } from '@/components/ui/primitives'
 import { RiseWords } from '@/components/motion/RiseWords'
 import { ProductIndex } from '@/components/products/ProductIndex'
+import { agencyWork } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Work with us',
@@ -34,8 +35,8 @@ export default function WorkWithUsPage() {
               <RiseWords text="as our own products." start={5} className="serif-accent text-accent" />
             </h1>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-              Alongside the studio, we take on a small number of client builds. You work directly with the person
-              designing and building it, from the first call to launch.
+              SAMKIEL Agency takes on a small number of client builds. You work directly with the person designing
+              and building it, from the first call to launch.
             </p>
           </div>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -72,10 +73,35 @@ export default function WorkWithUsPage() {
       <section className="border-t border-line py-20 md:py-28">
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
           <SectionHeader
-            title="See what we run ourselves."
-            intro="The best look at how we build is the software we operate every day."
+            title="Recent agency work."
+            intro="ELMON, built for JOCA Global Systems, is live in production. Our Studio products show the same standard from the other side."
           />
-          <ProductIndex className="self-end" />
+          <div className="self-end">
+            <ul className="space-y-3">
+              {agencyWork.map((project) => (
+                <li key={project.slug}>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-line-strong"
+                  >
+                    <span>
+                      <span className="block text-lg text-white">
+                        {project.name}{' '}
+                        <span className="text-xs uppercase tracking-[0.12em] text-dim">Agency · Live</span>
+                      </span>
+                      <span className="block text-sm text-muted">{project.oneLiner}</span>
+                    </span>
+                    <span aria-hidden className="text-accent">
+                      →
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <ProductIndex className="mt-6" />
+          </div>
         </Container>
       </section>
 
