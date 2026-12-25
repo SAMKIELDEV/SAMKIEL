@@ -67,7 +67,7 @@ export const brief = {
     { value: 'quarter', text: 'in 1–3 months', timeline: '1–3 months' },
     { value: 'later', text: 'in 3 months or more', timeline: '3+ months' },
   ],
-} as const satisfies Record<string, readonly { value: string; text: string }[]>
+} as const
 
 /** The finished sentence and its timeline from the contact page's query, if all three parts are known values. */
 export function briefFromSearch(search: string): { message: string; timeline: (typeof timelines)[number] } | undefined {

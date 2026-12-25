@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { resend } from '@/lib/resend'
+import { getResend } from '@/lib/resend'
 import { escapeHtml, parseContact } from '@/lib/contact'
 
 const row = (label: string, value: string) => `
@@ -57,7 +57,8 @@ export async function POST(request: Request) {
   if ('error' in parsed) return fail(parsed.error, 400)
   const d = parsed.data
 
-  if (!process.env.RESEND_API_KEY) {
+  const resend = getResend()
+  if (!resend) {
     console.error('RESEND_API_KEY is not set')
     return fail('The form is unavailable right now. Please email hello@samkiel.tech.', 500)
   }
