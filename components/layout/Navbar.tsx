@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import { Logo } from '@/components/brand/Logo'
+import { SoundToggle } from '@/components/sound/SoundToggle'
 import { Container } from '@/components/ui/primitives'
 import { nav } from '@/lib/site'
 
@@ -39,6 +40,7 @@ export const Navbar = () => {
         </nav>
 
         <div className="flex items-center gap-2">
+          <SoundToggle />
           <Link
             href="/contact"
             className="hidden min-h-10 items-center rounded-full bg-accent px-5 text-sm font-medium text-bg transition-colors hover:bg-accent-hover sm:inline-flex"

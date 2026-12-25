@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Logo } from '@/components/brand/Logo'
+import { MusicCredit } from '@/components/sound/MusicCredit'
 import { Container } from '@/components/ui/primitives'
 import { site, socials } from '@/lib/site'
 
@@ -86,6 +87,7 @@ export const Footer = () => (
           ))}
         </ul>
       </div>
+      <MusicCredit />
     </Container>
   </footer>
 )

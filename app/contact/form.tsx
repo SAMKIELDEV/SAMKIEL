@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { briefFromSearch, budgets, timelines, topics } from '@/lib/contact'
+import { playSent } from '@/components/sound/store'
 
 type Status = { kind: 'idle' | 'sending' } | { kind: 'sent' } | { kind: 'error'; message: string }
 
@@ -45,6 +46,7 @@ export const ContactForm = () => {
       form.reset()
       setTopic(topics[0])
       setStatus({ kind: 'sent' })
+      playSent()
     } catch (err) {
       setStatus({ kind: 'error', message: err instanceof Error ? err.message : 'Something went wrong.' })
     }
