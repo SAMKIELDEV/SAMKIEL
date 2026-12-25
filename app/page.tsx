@@ -2,7 +2,8 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { ButtonLink, Container, Eyebrow, SectionHeader, StatusBadge } from '@/components/ui/primitives'
 import { ProductFeature } from '@/components/products/ProductFeature'
-import { products } from '@/lib/site'
+import { AgencyFeature } from '@/components/agency/AgencyFeature'
+import { agencyWork, products } from '@/lib/site'
 
 const principles = [
   { title: 'Start with a real problem.', body: 'Every product and every client build begins with something someone actually needs fixed.' },
@@ -24,27 +25,53 @@ export default function Home() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3 py-1.5 text-xs text-muted">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
-              An independent software studio
+              Agency and Studio, under one roof
             </p>
             <h1 className="mt-7 text-[46px] leading-[1.02] sm:text-6xl md:text-7xl lg:text-[84px]">
               Software with <span className="serif-accent text-accent">intention.</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted md:text-lg">
-              SAMKIEL designs, builds and runs its own products. We also take on a small number of
-              client builds, made with the same care.
+              SAMKIEL has two arms. Our Studio designs, builds and runs its own products. Our Agency
+              builds software for clients, with the same care.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/#products" arrow>
-                Explore our products
+              <ButtonLink href="/#agency" arrow>
+                See agency work
               </ButtonLink>
               <ButtonLink href="/contact" variant="secondary">
                 Start a project
               </ButtonLink>
             </div>
           </div>
-          <nav aria-label="Our products" className="w-full">
-            <p className="mb-3 text-xs uppercase tracking-[0.14em] text-dim">From the studio</p>
+          <nav aria-label="Selected work" className="w-full">
+            <p className="mb-3 text-xs uppercase tracking-[0.14em] text-dim">Selected work</p>
             <ul className="space-y-3">
+              {agencyWork.map((p) => (
+                <li key={p.slug}>
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-4 rounded-2xl border border-line bg-surface/80 p-4 transition-colors hover:border-line-strong sm:p-5"
+                  >
+                    <span
+                      aria-hidden
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-lg font-semibold text-bg"
+                    >
+                      E
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center gap-2">
+                        <span className="text-lg text-white">{p.name}</span>
+                        <StatusBadge status={p.status} />
+                        <span className="text-xs uppercase tracking-[0.12em] text-dim">Agency</span>
+                      </span>
+                      <span className="mt-0.5 block text-sm text-muted">{p.oneLiner}</span>
+                    </span>
+                    <ArrowRight size={18} aria-hidden className="shrink-0 text-dim transition-colors group-hover:text-accent" />
+                  </a>
+                </li>
+              ))}
               {products.map((p) => (
                 <li key={p.slug}>
                   <Link
@@ -57,6 +84,7 @@ export default function Home() {
                       <span className="flex items-center gap-2">
                         <span className="text-lg text-white">{p.name}</span>
                         <StatusBadge status={p.status} />
+                        <span className="text-xs uppercase tracking-[0.12em] text-dim">Studio</span>
                       </span>
                       <span className="mt-0.5 block text-sm text-muted">{p.oneLiner}</span>
                     </span>
@@ -66,6 +94,30 @@ export default function Home() {
               ))}
             </ul>
           </nav>
+        </Container>
+      </section>
+
+      {/* Agency work */}
+      <section id="agency" className="border-t border-line py-20 md:py-28">
+        <Container>
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <SectionHeader
+              eyebrow="Agency"
+              title={
+                <>
+                  Built for <span className="serif-accent text-accent">clients.</span>
+                </>
+              }
+            />
+            <p className="max-w-sm text-[15px] leading-relaxed text-muted">
+              Software we design and build for other organisations, then support in production.
+            </p>
+          </div>
+          <div className="mt-12 space-y-4 md:mt-14">
+            {agencyWork.map((p) => (
+              <AgencyFeature key={p.slug} project={p} />
+            ))}
+          </div>
         </Container>
       </section>
 
@@ -102,10 +154,10 @@ export default function Home() {
             eyebrow="About"
             title={
               <>
-                Small studio. <span className="serif-accent text-accent">High standard.</span>
+                Small company. <span className="serif-accent text-accent">High standard.</span>
               </>
             }
-            intro="SAMKIEL is a small, fully remote software company. We believe good software is intentional software: built for a real problem, designed to last and shipped with care."
+            intro="SAMKIEL Technologies Limited is a small, fully remote software company with an Agency for client work and a Studio for our own products. We believe good software is intentional software: built for a real problem, designed to last and shipped with care."
           />
           <ul className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
             {principles.map((p, i) => (
@@ -134,7 +186,7 @@ export default function Home() {
                 Have something to build? <span className="serif-accent text-accent">Let&apos;s talk.</span>
               </h2>
               <p className="mt-5 text-base leading-relaxed text-muted md:text-lg">
-                Alongside our own products, we take on a few client builds a year: web apps, AI features
+                Through the Agency we take on a few client builds a year: web apps, AI features
                 and WhatsApp products. You work directly with the person building it.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">

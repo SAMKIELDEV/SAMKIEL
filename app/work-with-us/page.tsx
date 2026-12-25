@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ButtonLink, Container, SectionHeader } from '@/components/ui/primitives'
-import { products } from '@/lib/site'
+import { agencyWork, products } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Work with us',
@@ -41,7 +41,7 @@ export default function WorkWithUsPage() {
                 Built with the same care <span className="serif-accent text-accent">as our own products.</span>
               </>
             }
-            intro="Alongside the studio, we take on a small number of client builds. You work directly with the person designing and building it, from the first call to launch."
+            intro="SAMKIEL Agency takes on a small number of client builds. You work directly with the person designing and building it, from the first call to launch."
           />
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href="/contact" arrow>
@@ -96,12 +96,30 @@ export default function WorkWithUsPage() {
             eyebrow="Proof"
             title={
               <>
-                See what we <span className="serif-accent text-accent">run ourselves.</span>
+                Recent agency <span className="serif-accent text-accent">work.</span>
               </>
             }
-            intro="The best look at how we build is the software we operate every day."
+            intro="ELMON, built for JOCA Global Systems, is live in production. Our Studio products show the same standard from the other side."
           />
           <ul className="space-y-3 self-end">
+            {agencyWork.map((p) => (
+              <li key={p.slug}>
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-line-strong"
+                >
+                  <span>
+                    <span className="block text-lg text-white">
+                      {p.name} <span className="text-xs uppercase tracking-[0.12em] text-dim">Agency · Live</span>
+                    </span>
+                    <span className="block text-sm text-muted">{p.oneLiner}</span>
+                  </span>
+                  <span aria-hidden className="text-accent">→</span>
+                </a>
+              </li>
+            ))}
             {products.map((p) => (
               <li key={p.slug}>
                 <Link

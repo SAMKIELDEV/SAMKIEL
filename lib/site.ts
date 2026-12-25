@@ -6,13 +6,13 @@ export const site = {
   email: 'hello@samkiel.tech',
   tagline: 'Software with intention.',
   description:
-    'SAMKIEL is an independent software studio. We design, build and run our own products, including Zox and Kiv, and take on a small number of client builds.',
+    'SAMKIEL is an independent software company with two arms: a Studio that designs, builds and runs its own products, including Zox and Kiv, and an Agency that builds software for clients, including ELMON for JOCA Global Systems.',
   whatsappChannel: 'https://whatsapp.com/channel/0029VbCuacC8kyyDI9XopD1G',
 }
 
 export const nav = [
-  { label: 'Zox', href: '/zox' },
-  { label: 'Kiv', href: '/kiv' },
+  { label: 'Agency', href: '/#agency' },
+  { label: 'Studio', href: '/#products' },
   { label: 'About', href: '/#about' },
   { label: 'Work with us', href: '/work-with-us' },
 ]
@@ -66,4 +66,47 @@ export const socials = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/samkiell/' },
   { label: 'X', href: 'https://x.com/samkiel_' },
   { label: 'Instagram', href: 'https://www.instagram.com/samkiel_' },
+]
+
+export interface AgencyProject {
+  slug: string
+  name: string
+  client: string
+  status: 'Live'
+  host: string
+  url: string
+  oneLiner: string
+  headline: string
+  accent: string
+  description: string
+  points: string[]
+  stats: { value: string; label: string }[]
+}
+
+/** Client builds delivered by SAMKIEL Agency. Owned products live in `products` (Studio). */
+export const agencyWork: AgencyProject[] = [
+  {
+    slug: 'elmon',
+    name: 'ELMON',
+    client: 'JOCA Global Systems',
+    status: 'Live',
+    host: 'elmon.ng',
+    url: 'https://elmon.ng',
+    oneLiner: 'Election monitoring for Nigeria, built for JOCA Global Systems.',
+    headline: 'Every polling unit.',
+    accent: 'One clear picture.',
+    description:
+      'ELMON is an election monitoring platform built by SAMKIEL Agency for JOCA Global Systems. Organisations onboard their people, assign them to polling units, and follow check-ins, incident reports and results as they come in.',
+    points: [
+      'All 177,299 Nigerian polling units, with map links',
+      'Roles for admins, candidates, party agents, observers and voters',
+      'Check-ins, incident reports and result publication',
+      'Web for command and review, mobile-first for the field',
+    ],
+    stats: [
+      { value: '177,299', label: 'Polling units' },
+      { value: '774', label: 'LGAs' },
+      { value: '37', label: 'States + FCT' },
+    ],
+  },
 ]
