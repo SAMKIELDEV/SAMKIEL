@@ -51,13 +51,20 @@ export const viewport: Viewport = {
   colorScheme: 'dark',
 }
 
+// Runs before the first paint. `js` lets CSS hold the product demos back until they play.
+// `sound-on` paints the Sound switch in the visitor's state: on, unless they turned it off
+// before or the browser asks to save data (components/sound/store.ts reads it from here).
+const headScript =
+  "(function(d){d.classList.add('js');try{var s=localStorage.getItem('samkiel:sound'),c=navigator.connection;" +
+  "if(s==='on'||(s!=='off'&&!(c&&c.saveData)))d.classList.add('sound-on')}catch(e){}})(document.documentElement)"
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // suppressHydrationWarning: the inline script below adds the `js` class before React hydrates
+    // suppressHydrationWarning: the inline script below adds classes before React hydrates
     <html lang="en" className={`${geist.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        {/* Lets CSS hold the product demos back until they play. Without scripts they show in full. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Without scripts the demos show in full and the Sound switch stays hidden. */}
+        <script dangerouslySetInnerHTML={{ __html: headScript }} />
       </head>
       <body>
         <a

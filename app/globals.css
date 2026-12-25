@@ -193,6 +193,57 @@
   color: var(--accent);
 }
 
+/* ---------- Sound switch (header) ----------
+   Off, the three bars lie flat; on, they stand and the orange dot sits at the end. The head
+   script sets html.sound-on before paint. Turning sound on plays the logo: store.ts holds the
+   bars down (data-arming) until the first note, then the bars rise and the dot lands with it. */
+
+html:not(.js) .sound-toggle {
+  display: none;
+}
+.sound-glyph .bar {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--flat));
+  transition: transform 0.18s var(--ease-out);
+}
+.sound-glyph .dot {
+  fill: var(--accent);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition: opacity 0.15s ease;
+}
+html.sound-on .sound-glyph .bar {
+  transform: none;
+}
+html.sound-on .sound-glyph .dot {
+  opacity: 1;
+}
+html.sound-on .sound-toggle[data-arming] .bar {
+  transform: scaleY(var(--flat));
+}
+html.sound-on .sound-toggle[data-arming] .dot {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sound-toggle[data-landing] .bar {
+    animation: glyph-rise 0.45s var(--ease-out) both;
+    animation-delay: calc(var(--i) * 90ms + 60ms);
+  }
+  .sound-toggle[data-landing] .dot {
+    animation: glyph-drop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-delay: var(--glyph-stop, 700ms);
+  }
+}
+@keyframes glyph-rise {
+  from { transform: scaleY(var(--flat)); }
+}
+@keyframes glyph-drop {
+  from { transform: translateY(-7px) scale(0.3); opacity: 0; }
+}
+
 /* ---------- Product demos (Zox chat, Kiv journal) ----------
    useSequence sets data-state: none before hydration, then idle, playing, done,
    or static when motion is reduced. Without JavaScript (no html.js) everything
@@ -293,6 +344,54 @@ html.js .kiv-demo:not([data-state]) .kiv-saved {
 .kiv-demo[data-state='playing'] .kiv-saved,
 .kiv-demo[data-state='done'] .kiv-saved {
   animation: fade-up 0.6s var(--ease-out) var(--d) both;
+}
+
+/* Kiv: "Try today's prompt" turns a fresh page (KivYourLine) over the example entry.
+   Its writing reuses the rules above; on paper the focus ring is ink, since orange is too faint. */
+.kiv-demo .kiv-try {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.kiv-demo[data-state='done'] .kiv-try,
+.kiv-demo[data-state='static'] .kiv-try {
+  visibility: visible;
+  opacity: 1;
+}
+html:not(.js) .kiv-try {
+  display: none;
+}
+.kiv-yours :focus-visible {
+  outline-color: var(--ink);
+}
+.kiv-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.15rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  caret-color: var(--ink);
+  font: 400 17px/1.3 var(--font-geist-src), system-ui, sans-serif;
+}
+.kiv-plain {
+  font-family: var(--font-geist-src), system-ui, sans-serif;
+  font-style: italic;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kiv-yours {
+    animation: page-turn 0.6s var(--ease-out) both;
+    transform-origin: 0 50%;
+    backface-visibility: hidden;
+  }
+  .kiv-yours .hand-line::after {
+    animation: nib var(--dur) cubic-bezier(0.45, 0.1, 0.55, 0.9) var(--d) both;
+  }
+}
+@keyframes page-turn {
+  from { transform: perspective(1400px) rotateY(-100deg); }
 }
 
 @keyframes show-late {

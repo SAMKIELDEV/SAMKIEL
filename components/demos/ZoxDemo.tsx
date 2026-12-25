@@ -1,20 +1,69 @@
 'use client'
 
+import { useEffect, useRef, type RefObject } from 'react'
 import { Mic, Paperclip } from 'lucide-react'
 import { useSequence } from '@/components/motion/useSequence'
 import { ReplayButton } from '@/components/demos/ReplayButton'
+import { withSound } from '@/components/sound/store'
+import type { Engine } from '@/components/sound/engine'
 import { cn } from '@/lib/utils'
 
 // When each part of the chat appears, in ms after the demo comes into view:
 // 1 the PDF is sent, 2 it is read, 3 Zox is typing, 4 the reply starts,
-// 5–7 the three points, 8 the follow-up question.
-const TIMES = [350, 1150, 1550, 3150, 3650, 4150, 4650, 5750] as const
+// 5–7 the three points, 8 the student says thanks, 9 Zox reacts to it.
+const TIMES = [350, 1150, 1550, 3150, 3650, 4150, 4650, 5750, 6550] as const
 
 const POINTS = [
   'Price settles where supply meets demand.',
   'A price cap below that point causes shortages.',
   'Exam tip: practise drawing both curves.',
 ]
+
+// The quiet sounds for each step: a soft send, a low pop as the reply lands, and the
+// sound logo's three notes as the points arrive. Nothing for ticks, typing or the reaction.
+const CUES: Partial<Record<number, (e: Engine) => void>> = {
+  1: (e) => e.send(),
+  4: (e) => e.pop(),
+  5: (e) => e.note(0),
+  6: (e) => e.note(1),
+  7: (e) => e.note(2),
+  8: (e) => e.send(0.7),
+}
+
+/**
+ * Plays each step's cue as it lands, only while at least 40% of the demo is on screen.
+ * Nothing plays for the first render (run 0), and sound switched on mid-run joins at the next step.
+ */
+function useChatCues(ref: RefObject<HTMLElement | null>, step: number, runId: number) {
+  const visible = useRef(false)
+  const last = useRef({ runId, step })
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible.current = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.4)
+      },
+      { threshold: [0, 0.4] },
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [ref])
+
+  useEffect(() => {
+    const prev = last.current
+    last.current = { runId, step }
+    if (runId === 0 || (prev.runId === runId && prev.step === step) || !visible.current) return
+    const cue = CUES[step]
+    if (cue) {
+      withSound((e) => {
+        e.claim('zox')
+        cue(e)
+      })
+    }
+  }, [runId, step])
+}
 
 const Ticks = ({ read }: { read: boolean }) => (
   <svg viewBox="0 0 16 10" width="16" height="10" aria-hidden className={read ? 'opacity-90' : 'opacity-50'}>
@@ -27,12 +76,13 @@ const Ticks = ({ read }: { read: boolean }) => (
 export const ZoxDemo = ({ className }: { className?: string }) => {
   const { ref, step, state, runId, replay } = useSequence<HTMLElement>(TIMES)
   const on = (n: number) => step >= n
+  useChatCues(ref, step, runId)
 
   return (
     <figure ref={ref} data-state={state} className={cn('demo flex w-full max-w-[380px] flex-col items-center', className)}>
       <figcaption className="sr-only">
         An example chat with Zox on WhatsApp. A student sends lecture notes as a PDF and asks for a summary. Zox replies
-        with the three key points and offers a short quiz.
+        with the three key points. When the student says thanks, Zox reacts with a thumbs up.
       </figcaption>
 
       <div
@@ -94,9 +144,18 @@ export const ZoxDemo = ({ className }: { className?: string }) => {
             </div>
           </div>
 
-          <div className="bit w-fit max-w-[88%] rounded-2xl rounded-bl-md bg-surface-2 px-3 py-2.5 text-text" data-on={on(8)}>
-            Want a quick 5-question quiz on it?
-            <span className="ml-2 text-[10px] text-dim">09:42</span>
+          {/* Zox answers a plain thank-you with a reaction and no words (the Zox backend's src/chat/reactions.ts) */}
+          <div className="bit relative mb-3 ml-auto w-fit rounded-2xl rounded-br-md bg-accent px-3 py-2 text-bg" data-on={on(8)}>
+            Thanks!
+            <span className="ml-2 inline-flex items-center gap-1 text-[10px] opacity-75">
+              09:42 <Ticks read={on(9)} />
+            </span>
+            <span
+              className="bit absolute -bottom-3.5 left-2 grid h-6 min-w-6 place-items-center rounded-full border-2 border-bg bg-surface-2 px-1 text-[12px] leading-none"
+              data-on={on(9)}
+            >
+              👍
+            </span>
           </div>
         </div>
 
