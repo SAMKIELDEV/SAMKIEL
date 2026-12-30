@@ -2,9 +2,6 @@
  * Background music for the site, streamed once a visitor's first click, tap or key press
  * unlocks audio and the header Sound switch is on.
  *
- * No track has been chosen yet. While this list is empty the music layer does nothing:
- * no request is made, and the switch, the sound logo and the demo sounds work as usual.
- *
  * To add a track:
  * - Serve it from this site (for example public/sounds/music/v1/name.mp3), or from a host
  *   that sends CORS headers. The audio is routed through Web Audio, which hears silence
@@ -25,4 +22,13 @@ export interface MusicTrack {
   credit: string
 }
 
-export const MUSIC_TRACKS: readonly MusicTrack[] = []
+export const MUSIC_TRACKS: readonly MusicTrack[] = [
+  {
+    src: '/music/maple.mp3',
+    title: 'Maple',
+    artist: 'Timothy Infinite',
+    license: 'Epidemic Sound',
+    licenseUrl: 'https://www.epidemicsound.com/',
+    credit: 'Maple by Timothy Infinite, via Epidemic Sound',
+  },
+]

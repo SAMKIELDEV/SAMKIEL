@@ -6,7 +6,6 @@ import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { SmoothScroll } from '@/components/motion/SmoothScroll'
 import { site } from '@/lib/site'
-import Music from './music'
 import './globals.css'
 
 const geist = Geist({
@@ -74,7 +73,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <Music />
         <Navbar />
         <main id="main">{children}</main>
         <Footer />
