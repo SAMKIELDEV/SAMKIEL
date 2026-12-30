@@ -44,7 +44,8 @@ export const SoundToggle = () => {
         onPointerEnter={prefetchSound}
         onPointerDown={prefetchSound}
         onFocus={prefetchSound}
-        className="sound-toggle inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-line text-sm text-muted transition-colors hover:border-line-strong hover:text-white lg:h-10 lg:px-4"
+        aria-label={on ? 'Turn sound off' : 'Turn sound on'}
+        className="sound-toggle inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-line-strong hover:text-white lg:h-10 lg:w-10"
       >
         <svg viewBox="0 0 22 16" width="22" height="16" aria-hidden className="sound-glyph shrink-0">
           <rect className="bar" x="1" y="7" width="2.6" height="7" rx="1.3" style={bar(0, 0.23)} />
@@ -52,7 +53,6 @@ export const SoundToggle = () => {
           <rect className="bar" x="10.4" y="1" width="2.6" height="13" rx="1.3" style={bar(2, 0.123)} />
           <circle className="dot" cx="17.8" cy="12.3" r="1.8" />
         </svg>
-        <span className="sr-only lg:not-sr-only">Sound</span>
       </button>
       <span
         role="status"

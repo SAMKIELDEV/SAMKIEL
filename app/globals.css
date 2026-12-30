@@ -240,6 +240,23 @@ html.sound-on .sound-toggle[data-arming] .dot {
 @keyframes glyph-rise {
   from { transform: scaleY(var(--flat)); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  html.sound-on .sound-toggle:not([data-arming]) .bar {
+    animation: glyph-wave 0.9s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * 140ms);
+  }
+  html.sound-on .sound-toggle:not([data-arming]) .dot {
+    animation: glyph-pulse 0.9s ease-in-out infinite alternate;
+  }
+}
+@keyframes glyph-wave {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+@keyframes glyph-pulse {
+  from { transform: scale(0.8); opacity: 0.65; }
+  to { transform: scale(1.15); opacity: 1; }
+}
 @keyframes glyph-drop {
   from { transform: translateY(-7px) scale(0.3); opacity: 0; }
 }
