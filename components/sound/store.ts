@@ -214,17 +214,67 @@ function start() {
   on = root().classList.contains('sound-on')
   window.addEventListener('storage', onStorage)
   document.addEventListener('visibilitychange', onVisibility)
+  installExtraSounds()
   if (!on) return
   arm()
-  // Music has to start inside the first gesture, so its engine is fetched once the page is idle
-  if (MUSIC_TRACKS.length) {
-    // Safari has no requestIdleCallback
-    if (typeof (window as { requestIdleCallback?: unknown }).requestIdleCallback === 'function') {
-      window.requestIdleCallback(prefetchSound, { timeout: 4000 })
-    } else {
-      window.setTimeout(prefetchSound, 2000)
-    }
-  }
+  // Music has to start inside the first gesture, so fetch its engine straight away:
+  // waiting for idle meant a quick first tap found no engine and the track never started.
+  if (MUSIC_TRACKS.length) prefetchSound()
+}
+
+let extraInstalled = false
+
+/**
+ * The everyday cues: a quiet note on hover (mouse only), a soft tok on click, and a short
+ * sweep after scrolling a good stretch. All go through withSound, so they only play once
+ * sound is on and a first tap or click has unlocked audio; scrolling alone never unlocks it.
+ */
+function installExtraSounds() {
+  if (extraInstalled) return
+  extraInstalled = true
+  let lastHover = 0
+  let lastScrollCue = 0
+  let lastY = window.scrollY
+  let travelled = 0
+  const interactive = (e: Event) =>
+    e.target instanceof Element &&
+    e.target.closest('a, button, [role="button"]') &&
+    !e.target.closest('[data-sound-toggle]')
+
+  window.addEventListener(
+    'pointerover',
+    (e) => {
+      if (e.pointerType !== 'mouse' || !interactive(e)) return
+      const now = performance.now()
+      if (now - lastHover < 140) return
+      lastHover = now
+      withSound((engine) => engine.hover())
+    },
+    { passive: true },
+  )
+  window.addEventListener(
+    'click',
+    (e) => {
+      if (interactive(e)) withSound((engine) => engine.tap())
+    },
+    { passive: true, capture: true },
+  )
+  window.addEventListener(
+    'scroll',
+    () => {
+      const y = window.scrollY
+      travelled += Math.abs(y - lastY)
+      lastY = y
+      const now = performance.now()
+      if (travelled > 520 && now - lastScrollCue > 450) {
+        const intensity = Math.min(1, travelled / 1600)
+        travelled = 0
+        lastScrollCue = now
+        withSound((engine) => engine.scrollSweep(intensity))
+      }
+    },
+    { passive: true },
+  )
 }
 
 /**
@@ -238,7 +288,7 @@ export function toggleSound(button: HTMLElement) {
   if (!c) return true
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) button.dataset.arming = ''
   // The music, if any, starts inside this click and fades in once the logo has landed
-  engineNow(c)?.music.start(1.1)
+  engineNow(c)?.music.start(0.55)
   void running(c, 1000).then(async (ok) => {
     const e = ok && on ? await loadEngine() : null
     if (!e || !on) {
@@ -250,7 +300,7 @@ export function toggleSound(button: HTMLElement) {
     e.unmute()
     e.logo(button)
     // The music, if any, fades in once the logo has landed
-    e.music.start(1.1)
+    e.music.start(0.55)
     emit()
   })
   return true

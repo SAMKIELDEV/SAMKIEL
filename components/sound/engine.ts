@@ -30,9 +30,9 @@ interface Voice {
 }
 
 const MASTER = 0.9
-const MUSIC_LEVEL = 0.2
+const MUSIC_LEVEL = 0.34
 const MUSIC_CUTOFF = 7000
-const MUSIC_FADE_IN = 2
+const MUSIC_FADE_IN = 1.2
 const CROSSFADE = 5
 const IDLE_MS = 4000
 
@@ -442,6 +442,33 @@ export function createEngine(ctx: AudioContext, host: EngineHost) {
       keep('ui', out, [src], t + 0.75)
     })
 
+
+  /** Hovering a link or button: one very quiet high note, well under the music. */
+  const hover = () => run(() => tone(1567.98, ctx.currentTime + 0.005, 0.007, 0.025, 'ui'))
+
+  /** Clicking a link or button: a soft, low tok, quieter than the logo's. */
+  const tap = () => run(() => wood(ctx.currentTime + 0.005, 220, TOK * 0.4, 0.035, 'ui', false))
+
+  /** Scrolling a good stretch: a short sweep of filtered noise, louder the further travelled. */
+  const scrollSweep = (intensity = 0.5) =>
+    run(() => {
+      const t = ctx.currentTime + 0.01
+      const out = gain(1)
+      const src = noiseSource()
+      const band = filter('bandpass', 520, 0.9)
+      band.frequency.setValueAtTime(520, t)
+      band.frequency.exponentialRampToValueAtTime(1500, t + 0.16)
+      const env = gain(0, out)
+      src.connect(band)
+      band.connect(env)
+      env.gain.setValueAtTime(0, t)
+      env.gain.linearRampToValueAtTime(0.006 + 0.014 * Math.min(1, Math.max(0, intensity)), t + 0.05)
+      env.gain.setTargetAtTime(0, t + 0.05, 0.05)
+      src.start(t, Math.random() * 0.6)
+      src.stop(t + 0.35)
+      keep('ui', out, [src], t + 0.35)
+    })
+
   /** Only one demo makes sound at a time: a demo that starts silences the other. */
   const claim = (owner: Owner) => stopVoices((o) => o !== owner && o !== 'ui', 0.06)
 
@@ -686,6 +713,9 @@ export function createEngine(ctx: AudioContext, host: EngineHost) {
     note: (i: 0 | 1 | 2, level = 1) => run(() => tone(NOTES[i], ctx.currentTime + 0.01, 0.0145 * level, 0.05, 'zox')),
     pen,
     pageTurn,
+    hover,
+    tap,
+    scrollSweep,
     claim,
     music,
     /** Switching off: everything goes quiet within 40 ms and nothing scheduled plays. */
